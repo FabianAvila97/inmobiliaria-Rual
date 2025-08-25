@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle propiedad — Plantilla</title>
+  <link href="/Users/u733618/rual/Rual-inmobiliaria/" rel="canonical">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .text-azul-rey { color: #1a237e !important; }
+    .bg-azul-rey { background-color: #1a237e !important; }
+    .btn-outline-azul-rey { color: #1a237e; border-color: #1a237e; }
+    .btn-outline-azul-rey:hover { background-color: #1a237e; color: #fff; }
+    .card-bg-light { background-color: #EBFCFF !important; }
+    .logo { max-height: 120px; }
+    .property-gallery img { width:100%; height:70vh; object-fit:cover; }
+  </style>
+</head>
+<body class="bg-light">
+  <header class="p-3 d-flex align-items-center justify-content-between bg-white shadow-sm">
+    <a href="/" class="d-flex align-items-center text-decoration-none">
+      <img src="../assets/Rual2.png" alt="Rual" class="logo me-3">
+      <span class="fw-bold text-azul-rey fs-4">Rual Inmobiliaria</span>
+    </a>
+    <nav>
+      <a href="../renta.html" class="btn btn-outline-azul-rey me-2">Renta</a>
+      <a href="../venta.html" class="btn btn-outline-azul-rey me-2">Venta</a>
+      <a href="../contacto.html" class="btn btn-outline-azul-rey">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="container py-4">
+    <div class="row">
+      <div class="col-lg-8">
+        <!-- Carousel dinámico: se completa por JS según carpeta de galería o lista manual -->
+        <div id="propertyDetailCarousel" class="carousel slide mb-3 property-gallery" data-bs-ride="carousel">
+          <div class="carousel-inner" id="detailCarouselInner">
+            <!-- JS insertará los items aquí -->
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#propertyDetailCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#propertyDetailCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+          </button>
+        </div>
+
+        <h1 id="propertyTitle" class="fw-bold text-azul-rey">Título de la propiedad</h1>
+        <p id="propertyPrice" class="fs-4 text-warning fw-semibold">Precio</p>
+        <p id="propertyLocation" class="text-secondary">Ubicación</p>
+        <p id="propertySpecs" class="text-secondary">Especificaciones (m², recámaras...)</p>
+
+        <section id="propertyDescription" class="mt-3">
+          <h3 class="fs-6 fw-semibold">Descripción</h3>
+          <p class="text-secondary">Descripción detallada de la propiedad. Reemplaza este texto con la información real.</p>
+        </section>
+      </div>
+
+      <aside class="col-lg-4">
+        <div class="card card-bg-light p-3 mb-3 border border-primary">
+          <h4 class="fs-6 fw-bold text-azul-rey">Contacto</h4>
+          <p class="mb-1">Teléfono / WhatsApp</p>
+          <a id="waLink" href="https://wa.me/523313089360" class="btn btn-warning text-primary fw-bold w-100 mb-2" target="_blank" rel="noopener">Enviar WhatsApp</a>
+          <p class="mb-0">Correo</p>
+          <a href="mailto:rualinmobiliaria@gmail.com" class="text-azul-rey d-block mb-2">rualinmobiliaria@gmail.com</a>
+          <div class="mb-2">
+            <strong class="text-azul-rey">Detalles</strong>
+            <ul id="detailList" class="mb-0 mt-2 text-secondary" style="list-style:none; padding-left:0;"></ul>
+          </div>
+        </div>
+
+        <div class="card p-3 border border-primary">
+          <h5 class="fs-6 fw-semibold">Compartir</h5>
+          <div class="mt-2 d-grid gap-2">
+            <a id="shareUrl" class="btn btn-outline-azul-rey" href="#">Copiar enlace</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="p-3 text-azul-rey bg-warning mt-4 text-center">© 2025 Rual Inmobiliaria</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    /*
+      Plantilla dinámica estática:
+      - Si el archivo se llama "property-casa1.html" buscará imágenes en "../galeria-casa1/1.jpg", "../galeria-casa1/2.jpg", ... hasta N.
+      - Si tus imágenes no siguen numeración, puedes definir explícitamente una lista en el bloque JSON abajo (id="property-data").
+      - Para sitios dinámicos (WordPress, backend) cambia esta plantilla por una que renderice según base de datos.
+    */
+
+    // Intenta cargar datos desde un bloque JSON si está presente
+    function loadFromJsonBlock(){
+      const el = document.getElementById('property-data');
+      if(!el) return null;
+      try{ return JSON.parse(el.textContent); }catch(e){ return null; }
+    }
+
+    function slugFromFilename(){
+      const p = window.location.pathname.split('/').pop();
+      // property-casa1.html -> casa1
+      const m = p && p.match(/^property-(.+?)\./);
+      return (m && m[1]) ? m[1] : null;
+    }
+
+    async function tryImage(url){
+      try{
+        const res = await fetch(url, { method: 'HEAD' });
+        return res.ok;
+      }catch(e){ return false; }
+    }
+
+    async function buildGallery(galleryList){
+      const inner = document.getElementById('detailCarouselInner');
+      inner.innerHTML = '';
+      for(let i=0;i<galleryList.length;i++){
+        const src = galleryList[i];
+        const div = document.createElement('div');
+        div.className = 'carousel-item' + (i===0? ' active':'');
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = document.getElementById('propertyTitle').textContent + ' - ' + (i+1);
+        img.loading = 'lazy';
+        div.appendChild(img);
+        inner.appendChild(div);
+      }
+      // if only one image, hide controls
+      const controls = document.querySelectorAll('#propertyDetailCarousel .carousel-control-prev, #propertyDetailCarousel .carousel-control-next');
+      if(galleryList.length <= 1) controls.forEach(c=>c.style.display='none');
+    }
+
+    (async function(){
+      // datos desde bloque JSON (preferido)
+      const data = loadFromJsonBlock();
+      if(data){
+        document.getElementById('propertyTitle').textContent = data.title || '';
+        document.getElementById('propertyPrice').textContent = data.price || '';
+        document.getElementById('propertyLocation').textContent = data.location || '';
+        document.getElementById('propertySpecs').textContent = data.specs || '';
+        if(data.description) document.getElementById('propertyDescription').querySelector('p').textContent = data.description;
+        if(data.contactWa) document.getElementById('waLink').href = data.contactWa;
+        if(data.details && Array.isArray(data.details)){
+          const list = document.getElementById('detailList');
+          list.innerHTML = '';
+          data.details.forEach(d=>{ const li = document.createElement('li'); li.textContent = d; list.appendChild(li); });
+        }
+        if(data.gallery && data.gallery.length){
+          await buildGallery(data.gallery);
+          return;
+        }
+      }
+
+      // si no hay JSON, intentar heurística por nombre de archivo -> carpeta galeria-<slug>
+      const slug = slugFromFilename();
+      if(!slug){
+        // nada que hacer
+        await buildGallery(['../assets/casa1.jpg']);
+        return;
+      }
+      const folder = '../galeria-' + slug + '/';
+      const found = [];
+      // intentaremos cargar archivos numerados 1..12 y formatos comunes
+      const formats = ['jpg','jpeg','png','webp'];
+      for(let idx=1; idx<=12; idx++){
+        let ok = false;
+        for(const ext of formats){
+          const url = folder + idx + '.' + ext;
+          // HEAD check
+          // Nota: algunos servidores dev no permiten HEAD; en ese caso fetch seguirá pero puede fallar.
+          // Se intenta y si existe se agrega.
+          // eslint-disable-next-line no-await-in-loop
+          if(await tryImage(url)){
+            found.push(url);
+            ok = true;
+            break;
+          }
+        }
+        if(!ok) continue;
+      }
+      if(found.length) {
+        await buildGallery(found);
+      } else {
+        // fallback: imagen de assets
+        await buildGallery(['../assets/casa1.jpg']);
+      }
+    })();
+
+    // Copiar enlace (botón compartir)
+    document.getElementById('shareUrl').addEventListener('click', function(e){
+      e.preventDefault();
+      navigator.clipboard.writeText(window.location.href).then(()=>{
+        this.textContent = 'Copiado';
+        setTimeout(()=> this.textContent = 'Copiar enlace', 1500);
+      }).catch(()=> alert('No se pudo copiar el enlace'));
+    });
+  </script>
+
+  <!-- Ejemplo: Si tu galería no usa numeración, sustituye este bloque con las rutas reales -->
+  <!--
+  <script id="property-data" type="application/json">
+  {
+    "title": "Casa en Zapopan",
+    "price": "$15,000,000",
+    "location": "Zapopan, Jal",
+    "specs": "850m² — 5 recámaras",
+    "description": "Hermosa casa en zona residencial...",
+    "contactWa": "https://wa.me/523313089360",
+    "details": ["5 recámaras", "3 baños", "Piscina", "Cochera 3 autos"],
+    "gallery": ["../galeria-casa1/1.jpg", "../galeria-casa1/2.jpg", "../galeria-casa1/3.jpg"]
+  }
+  </script>
+  -->
+</body>
+</html>
