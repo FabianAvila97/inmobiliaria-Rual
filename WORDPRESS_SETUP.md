@@ -152,43 +152,68 @@ Puedo:
 
 Dime cuál de los ejemplos quieres que genere inmediatamente (CPT code / plantilla PHP / webhook README) y lo creo en el repo.
 
-## Estado actual del repositorio (acciones realizadas)
+---
 
-Hecho por el asistente (archivos añadidos al repo):
+Estado y bitácora (2025-08-26)
 
-- `wp-snippets/register-propiedad.php` — snippet PHP que registra el CPT `propiedad`, expone campos y la galería vía REST.
-- `wp-snippets/single-propiedad.php` — plantilla de ejemplo para `single-propiedad.php` en un tema hijo.
-- `propiedades/property-casa2.html` — plantilla HTML estática de ejemplo creada para pruebas locales.
-- `README-WP.md` — resumen rápido y acciones prácticas que debes realizar en WP.
+Resumen de lo que ya funciona (local)
+- Backend (WordPress):
+  - Tema hijo “rual-hijo” activo con CPT `propiedad` (slug de archivo: `register-propiedad.php`).
+  - Endpoint personalizado REST: `/wp-json/rual/v1/propiedades` con filtros `status`, `featured`, `search`, `per_page`, `page`.
+  - Campos expuestos en el payload con mapeo ES/EN: `price` (precio), `location` (ubicacion), `status`, `contact_whatsapp` (whatsapp), `description` (descripcion), `featured` (bool), `featured_image_url`, `gallery`.
+  - Filtro de destacadas robusto: `featured=1` devuelve sólo posts con meta `destacada` (o `featured`) marcada en un valor verdadero ("1", "true", "on", "yes", "si", "sí").
+  - Normalización de `status` a minúsculas (venta/renta). Galería resuelta desde ACF Gallery, Galería de Gutenberg o adjuntos.
+- Frontend (VS Code):
+  - `index.html`: carrusel “Propiedades Destacadas” que consume `/rual/v1/propiedades?featured=1&per_page=9&page=1`. Muestra título, precio, ubicación, descripción y botón de WhatsApp.
+  - `renta.html` y `venta.html`: grids dinámicos que consumen `/rual/v1/propiedades?status=renta|venta` con búsqueda y paginación. Muestran título, precio, ubicación, descripción y WhatsApp.
+  - Estilos Bootstrap 5, branding “azul rey”, botón flotante de WhatsApp.
 
-Estas piezas permiten probar localmente y en staging cómo se verá una página detalle y cómo exponer datos desde WP.
+Validado
+- Las tarjetas ya muestran `precio`, `ubicacion`, `whatsapp`, `descripcion` y la imagen destacada, además del título y enlace.
+- El filtro de `status` funciona en renta/venta. El filtro de `featured` funciona para la Home.
 
-## Pasos que ya realicé (resumen)
+URLs de prueba (local)
+- Destacadas: `http://localhost:8881/wp-json/rual/v1/propiedades?featured=1&per_page=9&page=1`
+- Renta: `http://localhost:8881/wp-json/rual/v1/propiedades?status=renta&per_page=9&page=1`
+- Venta: `http://localhost:8881/wp-json/rual/v1/propiedades?status=venta&per_page=9&page=1`
 
-1. Creé la plantilla estática de detalle `propiedades/property-casa2.html` y la lógica JS para cargar galerías desde `../galeria-<slug>/` o desde un bloque JSON.
-2. Añadí snippets PHP en `wp-snippets/`:
-   - `register-propiedad.php` para registrar CPT y exponer campos y galería via REST.
-   - `single-propiedad.php` como plantilla de ejemplo para el theme hijo.
-3. Actualicé `index.html` para que los enlaces y `data-detail` apunten a `propiedades/property-casaX.html`.
+Campos ACF en uso (nombres exactos)
+- `precio` (texto)
+- `ubicacion` (texto)
+- `whatsapp` (texto o número con lada, sin espacios para wa.me)
+- `descripcion` (texto/textarea)
+- `destacada` (True/False)
+- `status` (venta/renta)
+- Galería: `gallery` (ACF Gallery) — opcional; también funciona con bloque Galería o adjuntos.
 
-## Tareas que faltan (qué debes hacer en WordPress)
+Pendiente / próximos pasos
+- Migración a hosting (Bluehost u otro):
+  - Usar All‑in‑One WP Migration o Duplicator para mover archivos + base de datos desde WordPress Studio al hosting.
+  - Alternativa manual: copiar `wp-content`, exportar/importar DB, ajustar `wp-config.php`, guardar Enlaces permanentes.
+- Frontend en producción:
+  - Cambiar las URLs de la API en HTML/JS de `http://localhost:8881` a `https://tu-dominio-wp`.
+  - Opcional: centralizar la base URL de la API en un solo archivo/config para no editar varias páginas.
+- CORS:
+  - En el tema hijo, añadir cabeceras `Access-Control-Allow-Origin` para permitir el origen del frontend (si front y WP están en dominios distintos).
+- ACF JSON (opcional, recomendado):
+  - Exportar los Field Groups a `rual-hijo/acf-json/` para auto‑sync de campos entre entornos.
+- SEO y performance:
+  - Instalar/ajustar SEO (Yoast/RankMath), caché, optimización de imágenes, backups.
+- Mejoras opcionales de UI:
+  - Skeleton loaders, formateo de precio, facetas por ubicación, thumbnails en single, etc.
 
-1. Preparar hosting y WordPress (si no está hecho).
-2. Crear/activar tema hijo y copiar los snippets al tema hijo:
-   - Copiar `wp-snippets/register-propiedad.php` dentro de `functions.php` o `require_once`.
-   - Copiar `wp-snippets/single-propiedad.php` al directorio del tema hijo.
-3. Instalar plugins: ACF y (opcional) ACF to REST API, Yoast/RankMath, optimizadores de imagen, backups, cache.
-4. Crear grupo de campos ACF para el CPT `propiedad` (price, location, specs, gallery, status, contact_whatsapp).
-5. Crear varias propiedades de prueba en WP para validar rutas y REST.
-6. (Opcional) Configurar webhook para rebuild del frontend si usas SSG/Netlify.
+Guía rápida de migración (resumen)
+1) Respaldar sitio en WP Studio (plugin de migración o manual).
+2) Instalar WordPress en el hosting con SSL.
+3) Importar sitio (plugin) o copiar `wp-content` + importar DB y ajustar `wp-config.php`.
+4) Activar tema hijo `rual-hijo`, instalar ACF y reimportar los Field Groups si hace falta.
+5) Guardar Enlaces Permanentes.
+6) Actualizar las URLs de la API en el frontend y probar endpoints.
+7) Configurar CORS si frontend y backend están en dominios distintos.
 
-## Próximos pasos que puedo ejecutar por ti
+Mantenimiento
+- La gestión de propiedades sigue siendo por WP‑Admin (crear/editar, marcar `destacada`, capturar `precio`, `ubicacion`, `whatsapp`, `descripcion`, subir imágenes).
+- El frontend consumirá automáticamente los cambios vía REST.
 
-Si me das acceso al admin de WordPress (usuario administrador temporal) o acceso al hosting/FTP, puedo:
-
-- Instalar y configurar ACF y plugins recomendados.
-- Copiar los snippets al tema hijo y crear `single-propiedad.php` automáticamente.
-- Crear 3-5 propiedades de prueba (con galerías) para validar la integración.
-- Configurar un webhook para Netlify/Vercel y un script de despliegue simple.
-
-Seguridad: crea un usuario administrador temporal con credenciales seguras y lo borro cuando termine. Nunca compartas credenciales aquí sin canal seguro.
+Nota
+- Si necesitas, puedo añadir un archivo de configuración para la base URL de la API y acf-json al tema hijo para facilitar sincronización en ambientes.

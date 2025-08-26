@@ -2,23 +2,11 @@
 <html lang="es">
 <head>
   <style>
-    .text-azul-rey {
-      color: #1a237e !important;
-    }
-    .bg-azul-rey {
-      background-color: #1a237e !important;
-    }
-    .border-azul-rey {
-      border-color: #1a237e !important;
-    }
-    .btn-outline-azul-rey {
-      color: #1a237e;
-      border-color: #1a237e;
-    }
-    .btn-outline-azul-rey:hover, .btn-outline-azul-rey:focus {
-      background-color: #1a237e;
-      color: #fff;
-    }
+    .text-azul-rey { color: #1a237e !important; }
+    .bg-azul-rey { background-color: #1a237e !important; }
+    .border-azul-rey { border-color: #1a237e !important; }
+    .btn-outline-azul-rey { color: #1a237e; border-color: #1a237e; }
+    .btn-outline-azul-rey:hover, .btn-outline-azul-rey:focus { background-color: #1a237e; color: #fff; }
     .card-bg-light { background-color: #EBFCFF !important; }
     .logo { height: auto; max-height: 80px; width: auto; }
     @media (min-width: 768px) { .logo { max-height: 250px; } }
@@ -28,6 +16,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Propiedades en Renta | Rual Inmobiliaria</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 </head>
 <body class="bg-gray-50">
   <header class="p-4 d-flex flex-column flex-md-row align-items-start align-md-center justify-content-between bg-white shadow">
@@ -42,91 +31,149 @@
   </header>
   <main class="p-4">
     <h1 class="fs-2 fw-bold mb-4 text-azul-rey">Propiedades en Renta</h1>
-    <form class="mb-6 row g-2 align-items-end bg-light p-4 rounded shadow">
+
+    <form id="filters" class="mb-4 row g-2 align-items-end bg-light p-4 rounded shadow">
       <div class="col-auto">
-        <select class="form-select w-auto" name="tipoOperacion">
-          <option value="renta">Renta</option>
+        <select class="form-select w-auto" name="status">
+          <option value="renta" selected>Renta</option>
           <option value="venta">Venta</option>
         </select>
       </div>
       <div class="col-auto">
-        <select class="form-select w-auto" name="tipoPropiedad">
-          <option value="casa">Casa</option>
-          <option value="departamento">Departamento</option>
-          <option value="terreno">Terreno</option>
-          <option value="bodega">Bodega</option>
-        </select>
+        <input type="text" class="form-control" name="search" placeholder="Buscar por palabra clave">
       </div>
       <div class="col-auto">
-        <input type="number" placeholder="Precio desde" class="form-control w-auto" name="precioDesde">
+        <input type="number" class="form-control" name="min_price" placeholder="Precio min">
       </div>
       <div class="col-auto">
-        <input type="number" placeholder="Precio hasta" class="form-control w-auto" name="precioHasta">
+        <input type="number" class="form-control" name="max_price" placeholder="Precio max">
+      </div>
+      <div class="col-auto">
+        <input type="number" class="form-control" name="recamaras" placeholder="Recámaras (mín)">
+      </div>
+      <div class="col-auto">
+        <input type="number" class="form-control" name="banos" placeholder="Baños (mín)">
       </div>
       <div class="col-auto">
         <button type="submit" class="btn btn-primary fw-bold">Filtrar</button>
       </div>
     </form>
-    <div class="row g-4">
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="card text-center border-warning card-bg-light" style="max-width: 600px; width: 100%;">
-            <div class="card-img-top d-flex align-items-center justify-content-center border border-primary" style="height: 320px; overflow: hidden;">
-              <img src="./assets/casa1.jpg" alt="Casa 1" style="width: 100%; height: 380px; object-fit: cover;">
-            </div>
-            <div class="card-body p-3">
-              <h3 class="fw-bold text-azul-rey fs-4">Casa en Zapopan</h3>
-              <p class="text-warning fw-semibold fs-4">$15,000,000</p>
-              <p class="text-secondary">Ubicación: Zapopan, Jal</p>
-              <p class="text-secondary">Metros²: 850m²</p>
-              <a href="https://wa.me/523313089360" class="btn btn-warning text-primary fw-bold mt-2">WhatsApp</a>
-              <div class="mt-2 w-100">
-                <iframe src="https://www.google.com/maps?q=Zapopan,+Jalisco,+Mexico&output=embed" width="100%" height="120" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card text-center border-warning card-bg-light" style="max-width: 600px; width: 100%;">
-            <div class="card-img-top d-flex align-items-center justify-content-center border border-primary" style="height: 320px; overflow: hidden;">
-              <img src="./assets/casa1.jpg" alt="Casa 2" style="width: 100%; height: 380px; object-fit: cover;">
-            </div>
-            <div class="card-body p-3">
-              <h3 class="fw-bold text-azul-rey fs-4">Casa en Zapopan</h3>
-              <p class="text-warning fw-semibold fs-4">$5,000,000</p>
-              <p class="text-secondary">Ubicación: Zapopan, Jal</p>
-              <p class="text-secondary">Metros²: 550m²</p>
-              <a href="https://wa.me/523313089360" class="btn btn-warning text-primary fw-bold mt-2">WhatsApp</a>
-              <div class="mt-2 w-100">
-                <iframe src="https://www.google.com/maps?q=Zapopan,+Jalisco,+Mexico&output=embed" width="100%" height="120" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card text-center border-warning card-bg-light" style="max-width: 600px; width: 100%;">
-            <div class="card-img-top d-flex align-items-center justify-content-center border border-primary" style="height: 320px; overflow: hidden;">
-              <img src="./assets/casa1.jpg" alt="Casa 3" style="width: 100%; height: 380px; object-fit: cover;">
-            </div>
-            <div class="card-body p-3">
-              <h3 class="fw-bold text-azul-rey fs-4">Casa en Zapopan</h3>
-              <p class="text-warning fw-semibold fs-4">$7,000,000</p>
-              <p class="text-secondary">Ubicación: Zapopan, Jal</p>
-              <p class="text-secondary">Metros²: 950m²</p>
-              <a href="https://wa.me/523313089360" class="btn btn-warning text-primary fw-bold mt-2">WhatsApp</a>
-              <div class="mt-2 w-100">
-                <iframe src="https://www.google.com/maps?q=Zapopan,+Jalisco,+Mexico&output=embed" width="100%" height="120" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+
+    <div id="rent-list" class="row g-4"></div>
+
+    <nav class="mt-4" aria-label="Paginación">
+      <ul class="pagination" id="rent-pagination"></ul>
+    </nav>
   </main>
   <footer class="p-4 text-center text-azul-rey bg-warning mt-5">© 2025 Rual Inmobiliaria</footer>
-  <!-- Botón flotante WhatsApp -->
-  <a href="https://wa.me/523313089360" class="position-fixed bottom-0 end-0 m-4 btn btn-success rounded-circle shadow-lg d-flex align-items-center justify-content-center" style="width:64px; height:64px; z-index:1050;" target="_blank" aria-label="WhatsApp">
-    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" width="32" height="32"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.624.393 3.204 1.14 4.627L2 22l5.486-1.127A9.956 9.956 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-1.563 0-3.09-.38-4.44-1.1l-.317-.17-3.253.668.668-3.17-.206-.326A7.963 7.963 0 0 1 4 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8zm4.13-5.47c-.225-.113-1.33-.657-1.535-.732-.205-.075-.354-.112-.504.112-.15.225-.577.732-.707.882-.13.15-.262.169-.487.056-.225-.112-.949-.349-1.808-1.112-.669-.597-1.12-1.335-1.252-1.56-.131-.225-.014-.346.099-.459.101-.1.225-.262.338-.393.113-.131.15-.225.225-.375.075-.15.037-.281-.019-.393-.056-.112-.504-1.217-.691-1.668-.182-.438-.367-.378-.504-.385-.131-.007-.281-.009-.432-.009-.15 0-.393.056-.6.262-.206.206-.79.773-.79 1.885s.809 2.188.922 2.339c.113.15 1.595 2.438 3.872 3.32.542.234.964.374 1.294.479.544.174 1.04.15 1.431.091.437-.065 1.33-.543 1.518-1.068.188-.525.188-.974.131-1.068-.056-.094-.206-.15-.431-.262z"/></svg>
-  </a>
+
+  <script src="./assets/js/api-config.js"></script>
+  <script>
+    (function(){
+      const API_BASE_ROOT = (window.RUAL_API_BASE || '').replace(/\/$/, '');
+      const API_BASE = `${API_BASE_ROOT}/wp-json/rual/v1/propiedades`;
+      const grid = document.getElementById('rent-list');
+      const pager = document.getElementById('rent-pagination');
+      const form = document.getElementById('filters');
+
+      function formatPrice(raw){
+        if(raw === undefined || raw === null || raw === '') return '';
+        const n = Number(String(raw).replace(/[^0-9.]/g, ''));
+        if(!isFinite(n) || n <= 0) return String(raw);
+        return new Intl.NumberFormat('es-MX', { maximumFractionDigits: 0 }).format(n);
+      }
+      function bi(name){
+        return `<svg class="me-1" width="16" height="16" fill="currentColor" aria-hidden="true"><use href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/bootstrap-icons.svg#${name}"></use></svg>`;
+      }
+
+      function card(p){
+        const title = p.title || '';
+        const link = p.link || (p.slug ? `/propiedades/${p.slug}` : '#');
+        const img = p.featured_image_url || '';
+        const price = p.price || p.precio || '';
+        const location = p.location || p.ubicacion || '';
+        const waNum = window.RUAL_WA || '523313089360';
+        const rec = Number(p.recamaras || 0);
+        const ban = Number(p.banos || 0);
+        const est = Number(p.estacionamientos || 0);
+        const mc = p.metros_construccion || '';
+        const mt = p.metros_terreno || '';
+        const mapsUrl = location ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}` : '';
+        const specsTop = [
+          rec > 0 ? `<span><i class="bi bi-house me-1"></i>${rec} rec</span>` : '',
+          ban > 0 ? `<span><i class="bi bi-droplet me-1"></i>${ban} baños</span>` : '',
+          est > 0 ? `<span><i class="bi bi-car-front me-1"></i>${est} estac.</span>` : ''
+        ].filter(Boolean).join(' · ');
+        const specsBottom = [
+          mc ? `<span><i class="bi bi-bricks me-1"></i>${mc} m² const.</span>` : '',
+          mt ? `<span><i class="bi bi-bounding-box me-1"></i>${mt} m² terr.</span>` : ''
+        ].filter(Boolean).join(' · ');
+        return `
+          <div class="col-md-4">
+            <div class="card h-100">
+              ${img ? `<a href="${link}"><img src="${img}" class="card-img-top" alt="${title}" style="height:200px;object-fit:cover;"></a>` : ''}
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">${title}</h5>
+                ${price ? `<p class="text-warning fw-semibold mb-1"><i class="bi bi-currency-dollar me-1"></i>${formatPrice(price)}</p>` : ''}
+                ${location ? `<p class="text-secondary small mb-1"><a href="${mapsUrl}" target="_blank" rel="noopener" class="text-secondary text-decoration-underline">${location}</a></p>` : ''}
+                ${specsTop ? `<p class="text-secondary small mb-1">${specsTop}</p>` : ''}
+                ${specsBottom ? `<p class="text-secondary small mb-2">${specsBottom}</p>` : ''}
+                <div class="mt-auto d-flex gap-2">
+                  <a href="https://wa.me/${waNum}" target="_blank" rel="noopener" class="btn btn-warning text-primary fw-bold">WhatsApp</a>
+                  <a href="${link}" class="btn btn-outline-azul-rey w-100">Ver detalle</a>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function renderPagination(totalPages, current){
+        if(!totalPages || totalPages<=1){ pager.innerHTML = ''; return; }
+        let html = '';
+        for(let i=1;i<=totalPages;i++){
+          html += `<li class="page-item ${i===current?'active':''}"><a href="#" class="page-link" data-page="${i}">${i}</a></li>`;
+        }
+        pager.innerHTML = html;
+        pager.querySelectorAll('a').forEach(a=>{
+          a.addEventListener('click', (e)=>{
+            e.preventDefault();
+            const pg = parseInt(a.dataset.page,10)||1;
+            load(pg);
+          });
+        });
+      }
+
+      async function load(page=1){
+        const fd = new FormData(form);
+        const status = fd.get('status')||'renta';
+        const search = fd.get('search')||'';
+        const min_price = fd.get('min_price')||'';
+        const max_price = fd.get('max_price')||'';
+        const recamaras = fd.get('recamaras')||'';
+        const banos = fd.get('banos')||'';
+        const tipo = fd.get('tipo')||'';
+        const url = new URL(API_BASE);
+        url.searchParams.set('status', status);
+        url.searchParams.set('per_page','9');
+        url.searchParams.set('page', String(page));
+        if(search) url.searchParams.set('search', search);
+        if(min_price) url.searchParams.set('min_price', String(min_price));
+        if(max_price) url.searchParams.set('max_price', String(max_price));
+        if(recamaras) url.searchParams.set('recamaras', String(recamaras));
+        if(banos) url.searchParams.set('banos', String(banos));
+        if(tipo) url.searchParams.set('tipo', String(tipo));
+        try{
+          const res = await fetch(url.toString());
+          const data = await res.json();
+          const items = data.items || [];
+          grid.innerHTML = items.length ? items.map(card).join('') : '<p class="text-muted">No hay resultados.</p>';
+          renderPagination(data.totalPages||1, data.page||1);
+        }catch(err){ console.error('Error cargando renta', err); }
+      }
+
+      form.addEventListener('submit', function(e){ e.preventDefault(); load(1); });
+      document.addEventListener('DOMContentLoaded', ()=> load(1));
+    })();
+  </script>
 </body>
 </html>
