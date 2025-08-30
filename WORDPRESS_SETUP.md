@@ -217,3 +217,68 @@ Mantenimiento
 
 Nota
 - Si necesitas, puedo añadir un archivo de configuración para la base URL de la API y acf-json al tema hijo para facilitar sincronización en ambientes.
+
+---
+
+Estado y bitácora (2025-08-27)
+
+Novedades de hoy
+- Frontend
+  - Home: carrusel de “Propiedades Destacadas” corregido. Navega entre grupos (3 por slide), flechas visibles a los costados, indicadores (puntitos) y swipe táctil habilitado. Se inicializa tras poblar los slides para evitar quedarnos en blanco.
+  - Tarjetas (index/renta/venta): el carrusel dentro de cada tarjeta vuelve a usar flechas (sin puntitos), con swipe táctil y lazy-loading en imágenes.
+  - Normalización de imágenes y enlaces desde WordPress: si las URLs venían con hostname localhost/127.0.0.1, ahora se sustituyen por el hostname actual del dispositivo (tu IP) conservando el puerto de WP para que se vean en el móvil.
+  - Enlaces a detalle: se prioriza el slug (/propiedades/{slug}) cuando está disponible.
+- Backend / Integración
+  - Se mantiene el endpoint /wp-json/rual/v1/propiedades con campos: price, location, status, featured, featured_image_url y gallery (con múltiples orígenes: ACF Gallery, bloque Galería, adjuntos, destacada).
+  - Confirmado puerto de WordPress: 8881.
+- Nota de UI
+  - Las tarjetas ya no muestran la “descripción” para evitar duplicidad y ruido visual. Mantienen: título, precio formateado, ubicación con link a Google Maps, specs (rec/baños/estac./m²), WhatsApp y enlace a detalle.
+
+Configuración actual (local)
+- Archivo: assets/js/api-config.js
+  - DEFAULT_PORT = '8881'.
+  - window.RUAL_API_BASE se arma dinámicamente usando el hostname actual. Si detecta localhost en la base, lo reemplaza por la IP/host actual para que el móvil pueda consumir WP en la red local.
+- Normalización de URLs de imágenes en index/renta/venta: cualquier imagen con host localhost/127.0.0.1 pasa a usar el hostname actual y el puerto 8881.
+
+Pruebas locales en móvil
+1) Asegura que WordPress responde en http://TU_IP:8881 desde otro dispositivo de tu red (si no, revisa firewall/sharing en macOS o el host donde corre WP).
+2) Sirve el frontend con Live Server y entra desde el móvil a http://TU_IP:PUERTO_LIVE_SERVER.
+3) Hard refresh (borrar caché) en el móvil si no ves cambios.
+
+Siguientes pasos (próxima sesión)
+- Producción
+  - Fijar window.RUAL_API_BASE al dominio de producción del WP (por ejemplo, https://wp.tu-dominio.com) y eliminar la lógica temporal de localhost si ya no es necesaria.
+  - Ajustar CORS en WordPress (tema hijo o plugin) para permitir el origen del frontend de producción.
+  - Migrar WP a hosting con SSL (usar All‑in‑One WP Migration o Duplicator) y guardar Enlaces permanentes.
+- Frontend
+  - Cambiar RUAL_API_BASE en assets/js/api-config.js al dominio de producción.
+  - Revisión visual final de flechas del carrusel principal en distintos breakpoints (offsets en móvil/tablet) y decidir si dejamos flechas + puntitos o sólo puntitos.
+  - Unificar header/logo exacto entre front y plantilla WP single si se requiere pixel-perfect.
+  - Opcional: skeleton loaders mientras carga la REST, y lazy-loading adicional donde aplique.
+- SEO / Datos
+  - Validar JSON-LD en la plantilla single de WP y añadir metadatos en listados si se desea (breadcrumbs, WebSite/SearchAction, etc.).
+
+Checklist rápido
+- [ ] WP accesible en red local: http://TU_IP:8881
+- [ ] Front accesible en red local: http://TU_IP:PUERTO_LIVE_SERVER
+- [ ] Carrusel de Destacadas navega por todas las propiedades (3 por slide)
+- [ ] Carruseles en tarjetas: flechas + swipe + lazy-loading
+- [ ] Imágenes desde WP visibles en móvil (sin referencias a localhost)
+- [ ] CORS configurado para el dominio del frontend (cuando se publique)
+
+Pendientes acumulados (al 2025-08-27)
+- [x] Centralizar base URL de la API en un solo archivo (assets/js/api-config.js)
+- [x] Formateo de precios en el frontend
+- [x] Galerías en tarjetas con flechas + swipe + lazy-loading
+- [x] Flechas externas en carrusel de Home e indicadores
+- [ ] Migración a hosting con SSL y permalinks guardados (All‑in‑One WP Migration/Duplicator o manual)
+- [ ] Cambiar window.RUAL_API_BASE al dominio productivo del WP y limpiar lógica temporal de localhost
+- [ ] Configurar CORS en WordPress (tema hijo o plugin) para permitir el dominio del frontend
+- [ ] Exportar ACF Field Groups a rual-hijo/acf-json/ (auto‑sync entre entornos)
+- [ ] SEO/performance: instalar y ajustar SEO, caché, optimización de imágenes, backups
+- [ ] Ajuste fino de offsets de flechas del carrusel principal en breakpoints
+- [ ] Unificar header/logo exacto entre frontend y plantilla WP single-propiedad
+- [ ] Skeleton loaders en listados mientras carga la REST API
+- [ ] Facetas/filtros por ubicación/zona
+- [ ] Webhook/SSG (si se decide publicar front estático con builds automáticos)
+- [ ] Validar/ajustar JSON-LD y metadatos en listados para SEO

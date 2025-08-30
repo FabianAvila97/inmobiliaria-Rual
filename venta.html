@@ -13,6 +13,7 @@
   <title>Propiedades en Venta | Rual Inmobiliaria</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </head>
 <body class="bg-gray-50">
   <header class="p-4 d-flex align-items-center justify-content-between bg-white shadow">
@@ -81,6 +82,23 @@
       const pager = document.getElementById('sale-pagination');
       const form = document.getElementById('filters');
 
+      // Normaliza URLs de WP para funcionar desde móvil en la misma red
+      let WP_PORT = '';
+      (function(){
+        try{ const u = new URL(window.RUAL_API_BASE || ''); WP_PORT = u.port || ''; }catch(e){}
+      })();
+      function normalizeWpUrl(u){
+        if(!u) return u;
+        try{
+          const url = new URL(u);
+          if(/^(localhost|127\.0\.0\.1)$/i.test(url.hostname)){
+            url.hostname = window.location.hostname;
+            if(WP_PORT) url.port = WP_PORT;
+          }
+          return url.toString();
+        }catch(e){ return u; }
+      }
+
       function formatPrice(raw){
         if(raw === undefined || raw === null || raw === '') return '';
         const n = Number(String(raw).replace(/[^0-9.]/g, ''));
@@ -104,6 +122,23 @@
         const mc = p.metros_construccion || '';
         const mt = p.metros_terreno || '';
         const mapsUrl = location ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}` : '';
+        const pics = Array.isArray(p.gallery) && p.gallery.length ? p.gallery.filter(Boolean) : (img ? [img] : []);
+        const carId = `saleCardCarousel-${p.id || Math.random().toString(36).slice(2)}`;
+        const imageCarousel = pics.length ? `
+          <div id="${carId}" class="carousel slide" data-bs-ride="false" data-bs-touch="true" data-bs-interval="false">
+            <div class="carousel-inner" style="height:200px;overflow:hidden;">
+              ${pics.map((u,i)=>`<div class=\"carousel-item ${i===0?'active':''}\">${u ? `<a href=\"${link}\"><img src=\"${normalizeWpUrl(u)}\" class=\"d-block w-100\" alt=\"${title}\" loading=\"lazy\" style=\"height:200px;object-fit:cover;\"></a>` : ''}</div>`).join('')}
+            </div>
+            ${pics.length>1 ? `
+              <button class=\"carousel-control-prev\" type=\"button\" data-bs-target=\"#${carId}\" data-bs-slide=\"prev\">
+                <span class=\"carousel-control-prev-icon\" aria-hidden=\"true\"></span>
+                <span class=\"visually-hidden\">Anterior</span>
+              </button>
+              <button class=\"carousel-control-next\" type=\"button\" data-bs-target=\"#${carId}\" data-bs-slide=\"next\">
+                <span class=\"carousel-control-next-icon\" aria-hidden=\"true\"></span>
+                <span class=\"visually-hidden\">Siguiente</span>
+              </button>` : ''}
+          </div>` : '';
         const specsTop = [
           rec > 0 ? `<span><i class="bi bi-house me-1"></i>${rec} rec</span>` : '',
           ban > 0 ? `<span><i class="bi bi-droplet me-1"></i>${ban} baños</span>` : '',
@@ -116,7 +151,7 @@
         return `
           <div class="col-md-4">
             <div class="card h-100">
-              ${img ? `<a href="${link}"><img src="${img}" class="card-img-top" alt="${title}" style="height:200px;object-fit:cover;"></a>` : ''}
+              ${imageCarousel}
               <div class="card-body d-flex flex-column">
                 <h5 class="card-title">${title}</h5>
                 ${price ? `<p class="text-warning fw-semibold mb-1"><i class="bi bi-currency-dollar me-1"></i>${formatPrice(price)}</p>` : ''}

@@ -34,6 +34,25 @@ function rual_get_gallery_urls($post_id){
       }
       if(!empty($urls)) return $urls;
     }
+
+    // Alternativa gratuita: campo de texto "gallery_urls" con URLs o IDs separadas por comas o saltos de línea
+    $txt = get_field('gallery_urls', $post_id);
+    if(!$txt){ $txt = get_post_meta($post_id, 'gallery_urls', true); }
+    if($txt){
+      $parts = preg_split('/[\n,]+/', (string)$txt);
+      $urls = array();
+      foreach($parts as $p){
+        $p = trim($p);
+        if($p==='') continue;
+        if(preg_match('#^https?://#i', $p)){
+          $urls[] = esc_url_raw($p);
+        } elseif(ctype_digit($p)){
+          $url = wp_get_attachment_image_url((int)$p,'full');
+          if($url) $urls[] = $url;
+        }
+      }
+      if(!empty($urls)) return $urls;
+    }
   }
 
   // Fallback: si usaron el bloque Galería de Gutenberg en el contenido
