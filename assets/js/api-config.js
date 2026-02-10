@@ -26,7 +26,8 @@
   }
 
   // Normaliza sin slash final
-  window.RUAL_API_BASE = 'https://inmobiliariarual.com';
+  // Default to WordPress installation under /wp
+  window.RUAL_API_BASE = window.RUAL_API_BASE || 'https://inmobiliariarual.com/wp';
   // Número fijo de WhatsApp en formato wa.me (sin espacios, con lada)
   window.RUAL_WA = window.RUAL_WA || '523313089360';
 })();

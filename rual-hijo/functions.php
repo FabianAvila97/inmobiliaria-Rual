@@ -25,6 +25,18 @@ function rual_child_setup(){
 if(file_exists(get_stylesheet_directory() . '/register-propiedad.php')){
   require_once get_stylesheet_directory() . '/register-propiedad.php';
 }
+// Nuevo: Registrar CPT Asesor + meta whatsapp
+if(file_exists(get_stylesheet_directory() . '/register-asesor.php')){
+  require_once get_stylesheet_directory() . '/register-asesor.php';
+}
+// Nuevo: Meta box en admin para WhatsApp del asesor
+if(file_exists(get_stylesheet_directory() . '/admin-asesor-meta.php')){
+  require_once get_stylesheet_directory() . '/admin-asesor-meta.php';
+}
+// Nuevo: Meta box en admin para ficha técnica PDF de propiedades
+if(file_exists(get_stylesheet_directory() . '/admin-ficha-tecnica-meta.php')){
+  require_once get_stylesheet_directory() . '/admin-ficha-tecnica-meta.php';
+}
 
 // Personalizador: URL base del front (headless)
 add_action('customize_register', function($wp_customize){
@@ -53,4 +65,29 @@ if(!function_exists('rual_front_base')){
     return rtrim($url, '/');
   }
 }
+
+// Añadir cabeceras CORS seguras para la REST API (permitir solo orígenes autorizados)
+add_action('rest_api_init', function() {
+  add_filter('rest_pre_serve_request', function($value) {
+    if ( isset($_SERVER['HTTP_ORIGIN']) ) {
+      $origin = esc_url_raw( wp_unslash( $_SERVER['HTTP_ORIGIN'] ) );
+      $allowed = array(
+        'https://inmobiliariarual.com',
+        'https://www.inmobiliariarual.com',
+      );
+      if ( in_array( $origin, $allowed, true ) ) {
+        header( "Access-Control-Allow-Origin: {$origin}" );
+        header( 'Access-Control-Allow-Credentials: true' );
+        header( 'Access-Control-Allow-Methods: GET, POST, OPTIONS' );
+        header( 'Access-Control-Allow-Headers: Authorization, Content-Type, X-WP-Nonce' );
+      }
+    }
+    // Responder rápidamente OPTIONS para preflight
+    if ( 'OPTIONS' === $_SERVER['REQUEST_METHOD'] ) {
+      status_header(200);
+      exit;
+    }
+    return $value;
+  }, 15 );
+});
 ?>

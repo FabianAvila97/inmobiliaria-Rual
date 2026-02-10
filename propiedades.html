@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Añadidos meta + fuentes + Bootstrap -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Nuevo estilo consistente -->
+  <style>
+  :root { --color-primary:#1a237e; --color-accent:#ffc107; --color-bg:#ffffff; --color-soft:#f5f7fb; --shadow-sm:0 2px 4px rgba(0,0,0,.06); --shadow-md:0 6px 18px -4px rgba(15,23,42,.15); --shadow-hover:0 12px 28px -6px rgba(15,23,42,.22); }
+  body { font-family:'Inter',system-ui,-apple-system; background:var(--color-bg); color:#334155; scroll-behavior: smooth; }
+  .text-azul-rey{color:var(--color-primary)!important;} .btn-outline-azul-rey{color:var(--color-primary);border-color:var(--color-primary);} .btn-outline-azul-rey:hover{background:var(--color-primary);color:#fff;}
+  header.site-header{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(255,255,255,.82);border-bottom:1px solid rgba(0,0,0,.06);} main{padding-top:6rem;}
+  .site-header .logo { height:48px; width:auto; }
+  .filters-box{background:var(--color-soft);border:1px solid rgba(0,0,0,.05);border-radius:18px;padding:1.25rem;box-shadow:var(--shadow-sm);} .filters-box .form-control,.filters-box .form-select{font-size:.8rem;padding:.4rem .55rem;}
+  .property-card-floating{position:relative;background:#fff;border:0;border-radius:18px;box-shadow:var(--shadow-md);overflow:hidden;transition:box-shadow .35s ease,transform .35s ease;display:flex;flex-direction:column;height:100%;}
+  .property-card-floating:hover{box-shadow:var(--shadow-hover);transform:translateY(-6px);} .property-card-floating .img-wrap{position:relative;aspect-ratio:4/3;width:100%;background:#e2e8f0;overflow:hidden;}
+  .property-card-floating .img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease;} .property-card-floating:hover .img-wrap img{transform:scale(1.06);} .property-card-floating .badge-status{position:absolute;top:.65rem;left:.65rem;background:rgba(0,0,0,.55);color:#fff;font-size:.6rem;letter-spacing:.5px;padding:.3rem .55rem;border-radius:40px;font-weight:500;text-transform:uppercase;backdrop-filter:blur(6px);text-decoration:none;max-width:65%;} .property-card-floating .badge-status:hover{background:rgba(0,0,0,.7);color:#fff;text-decoration:none;} .property-card-floating .badge-op{position:absolute;top:.65rem;right:.65rem;z-index:5;font-size:.65rem;padding:.3rem .55rem;text-transform:uppercase;letter-spacing:.3px;border-radius:4px;display:inline-block;min-width:0;width:auto;margin:0;} 
+  .property-card-floating .body{padding:.95rem 1rem 1.05rem;display:flex;flex-direction:column;flex-grow:1;} .property-card-floating h3{font-size:.95rem;font-weight:600;margin:0 0 .3rem;line-height:1.25;color:var(--color-primary);} .property-card-floating h3 a {
+  color: var(--color-primary) !important;
+}
+.property-card-floating .price{font-size:1rem;font-weight:700;color:var(--color-accent);margin:0 0 .35rem;display:flex;align-items:center;gap:.25rem;} 
+  .property-card-floating .meta{font-size:.58rem;font-weight:500;text-transform:uppercase;letter-spacing:.5px;color:#64748b;display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:.45rem;} .property-card-floating .specs{font-size:.65rem;color:#475569;display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:.55rem;} .property-card-floating .actions{margin-top:auto;display:flex;gap:.45rem;} .property-card-floating .actions a{flex:1;}
+  .pagination .page-link{font-size:.7rem;padding:.35rem .55rem;border-radius:8px;margin:0 .15rem;} .pagination .page-item.active .page-link{background:var(--color-primary);border-color:var(--color-primary);} 
+  footer.site-footer{background:#ffffff;padding:3rem 0 2rem;border-top:1px solid rgba(0,0,0,.06);margin-top:4rem;} .footer-note{font-size:.7rem;color:#64748b;} .footer-brand{font-weight:600;font-size:1.05rem;color:#1a237e;} 
+  @media (max-width:640px){ .filters-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  .btn-accent{background:var(--color-accent);color:#1a237e;font-weight:600;}
+  .btn-accent:hover{background:#ffca2c;color:#1a237e;}
+  .property-card-floating .carousel,.property-card-floating .carousel-inner,.property-card-floating .carousel-item{height:100%;}
+  .property-card-floating .carousel{ touch-action: pan-y; }
+  .property-card-floating .carousel-item img{width:100%;height:100%;object-fit:cover;}
+
+  /* Indicadores (puntos) solo en móvil */
+  .property-card-floating .carousel-indicators{ position:absolute; bottom:.35rem; left:0; right:0; margin:0; gap:.25rem; }
+  .property-card-floating .carousel-indicators [data-bs-target]{ width:.35rem; height:.35rem; border-radius:50%; background:rgba(255,255,255,.85); border:0; }
+  .property-card-floating .carousel-indicators .active{ background:#fff; }
+  @media (min-width:575.98px){ .property-card-floating .carousel-indicators{ display:none; } }
+
+  /* Animated extra filters */
+  .extra-filters{ max-height:0; overflow:hidden; opacity:0; transition: max-height .32s cubic-bezier(.2,.9,.2,1), opacity .22s ease; }
+  .extra-filters.open{ max-height:420px; opacity:1; }
+
+  /* Flechas centradas (PC) y ocultas en móvil - estilo blanco minimalista */
+  .property-card-floating .carousel-control-prev,
+  .property-card-floating .carousel-control-next{
+    width:2.4rem; height:2.4rem; top:50%; bottom:auto; transform:translateY(-50%);
+    display:flex; align-items:center; justify-content:center; background:transparent; border-radius:50%;
+  }
+  .property-card-floating .carousel-control-prev{left:.45rem;}
+  .property-card-floating .carousel-control-next{right:.45rem;}
+  .property-card-floating .carousel-control-prev-icon,
+  .property-card-floating .carousel-control-next-icon{
+    width:1.2rem; height:1.2rem; background-repeat:no-repeat; background-position:center; background-size:100% 100%; filter:none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'><path d='M15 19l-7-7 7-7'/></svg>");
+  }
+  .property-card-floating .carousel-control-next-icon{ transform:rotate(180deg); }
+  .property-card-floating .carousel-control-prev:hover,
+  .property-card-floating .carousel-control-next:hover{ background:rgba(255,255,255,0.06); }
+  @media (max-width:575.98px){
+    .property-card-floating .carousel-control-prev,
+    .property-card-floating .carousel-control-next{ display:none; }
+  }
+  /* Fallback grid sólo si se detecta que .row no usa flex (por fallo de Bootstrap) */
+  #prop-list.fallback-grid { display:grid !important; gap:1.5rem; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); }
+  #prop-list.fallback-grid > [class*='col-'] { width:100%; }
+  .badge-op {
+    display:inline-block;
+    font-size:.65rem;
+    font-weight:600;
+    letter-spacing:.3px;
+    border-radius:4px;
+    padding:.3rem .55rem;
+    background:var(--color-soft);
+    color:var(--color-primary);
+    border:1px solid var(--color-primary);
+    text-transform:uppercase;
+    box-shadow:0 1px 4px rgba(26,35,126,0.08);
+    width:auto;
+  }
+  .badge-op.renta { color:#fff; background:var(--color-accent); border-color:var(--color-accent); }
+  </style>
+  <title>Propiedades | RuAl Inmobiliaria</title>
+  <meta name="description" content="Explora propiedades en venta y renta en Jalisco. Casas, departamentos y terrenos seleccionados por RuAl Inmobiliaria.">
+  <link rel="canonical" href="https://inmobiliariarual.com/propiedades/">
+  <link rel="icon" type="image/x-icon" href="/assets/Rual.ico">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Propiedades | RuAl Inmobiliaria">
+  <meta property="og:description" content="Explora propiedades en venta y renta en Jalisco. Casas, departamentos y terrenos seleccionados por RuAl Inmobiliaria.">
+  <meta property="og:image" content="https://inmobiliariarual.com/assets/Rual2.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://inmobiliariarual.com/propiedades/">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Propiedades | RuAl Inmobiliaria">
+  <meta name="twitter:description" content="Explora propiedades en venta y renta en Jalisco. Casas, departamentos y terrenos seleccionados por RuAl Inmobiliaria.">
+  <meta name="twitter:image" content="https://inmobiliariarual.com/assets/Rual2.png">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2Y79PW27R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Q2Y79PW27R');
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container px-4 px-md-5 py-3 d-flex align-items-center justify-content-between">
+      <a href="/" class="d-flex align-items-center gap-2 text-decoration-none">
+        <img src="/assets/Rual2.png" alt="RuAl Inmobiliaria" class="logo" height="48" width="160" loading="eager">
+        <span class="fw-semibold text-azul-rey d-none d-sm-inline" style="letter-spacing:-.5px;">RuAl Inmobiliaria</span>
+      </a>
+      <nav class="d-flex align-items-center gap-2">
+        <a href="https://inmobiliariarual.com/propiedades/" class="btn btn-outline-azul-rey btn-sm">Propiedades</a>
+        <a href="https://inmobiliariarual.com/contacto/" class="btn btn-outline-azul-rey btn-sm">Contacto</a>
+        <a href="https://wa.me/523333888019" class="btn btn-accent btn-sm" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>
+      </nav>
+    </div>
+  </header>
+  <main class="pb-5">
+    <section class="pt-4 container px-4 px-md-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-end mb-3 gap-2">
+        <h1 class="m-0 fw-semibold text-azul-rey" style="letter-spacing:-.5px;font-size:1.9rem;">Propiedades</h1>
+      </div>
+      <form id="filters" class="filters-box mb-4">
+        <div class="row g-2 align-items-end">
+          <!-- Visible by default (in this order) -->
+          <div class="col-6 col-md-3 col-lg-2">
+            <select class="form-select" name="tipo"><option value="">Tipo de Propiedad</option><option>Casa</option><option>Departamento</option><option>Terreno</option><option>Bodega</option></select>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2">
+            <select class="form-select" name="status"><option value="">Tipo de operación</option><option value="venta">Venta</option><option value="renta">Renta</option></select>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2"><input type="number" class="form-control" name="min_price" placeholder="Precio min"></div>
+          <div class="col-6 col-md-3 col-lg-2"><input type="number" class="form-control" name="max_price" placeholder="Precio max"></div>
+
+          <!-- Hidden extra filters (will appear above buttons when toggled) -->
+          <div id="extraFilters" class="w-100 extra-filters">
+            <div class="row g-2 align-items-end mt-2">
+              <div class="col-6 col-md-3 col-lg-2"><input type="number" class="form-control" name="recamaras" placeholder="Min. Recamaras"></div>
+              <div class="col-6 col-md-3 col-lg-2"><input type="number" class="form-control" name="banos" placeholder="Min. Baños"></div>
+              <div class="col-6 col-md-3 col-lg-2"><input type="number" class="form-control" name="estacionamientos" placeholder="Min. Estacionamientos"></div>
+              <div class="col-12 col-md-3 col-lg-2"><input type="text" class="form-control" name="search" placeholder="Palabra Clave"></div>
+            </div>
+          </div>
+
+          <!-- Buttons row (stays together) -->
+          <div class="col-6 col-md-3 col-lg-2"><button type="button" id="toggleFiltersBtn" class="btn btn-outline-azul-rey w-100" aria-expanded="false">Más filtros</button></div>
+          <div class="col-6 col-md-3 col-lg-2"><button type="submit" class="btn btn-outline-azul-rey w-100">Aplicar Filtros</button></div>
+        </div>
+      </form>
+      <div class="d-flex justify-content-start mb-3">
+        <a href="#map" class="btn btn-outline-azul-rey">Ir a mapa de propiedades</a>
+      </div>
+      <div id="prop-list" class="row g-4"></div>
+      <nav class="mt-4" aria-label="Paginación"><ul class="pagination justify-content-center" id="prop-pagination"></ul></nav>
+      <div class="text-center mt-5 p-4" style="background:var(--color-soft);border:1px solid rgba(0,0,0,.06);border-radius:18px;box-shadow:var(--shadow-sm);">
+        <h3 class="fw-semibold text-azul-rey mb-2" style="font-size:1.05rem;">¿No encontraste lo que buscabas?</h3>
+        <p class="text-secondary mb-3" style="font-size:.8rem;">Nuestro equipo está aquí para ayudarte a encontrar la propiedad perfecta</p>
+        <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center">
+          <a href="https://wa.me/523333888019" target="_blank" rel="noopener" class="btn btn-accent" style="background:var(--color-accent);color:#1a237e;font-weight:600;"><i class="bi bi-whatsapp me-1"></i>WhatsApp</a>
+          <a href="https://inmobiliariarual.com/contacto/#asesores" class="btn btn-outline-azul-rey">Contacta a un asesor</a>
+        </div>
+      </div>
+      <!-- Mapa dinámico de propiedades (Leaflet + OSM) -->
+      <section class="pt-4 mt-4">
+        <div class="container px-4 px-md-5">
+          <div class="section-head"><h2 class="text-azul-rey">Mapa de propiedades</h2></div>
+          <div id="map" style="height:420px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.06);"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container px-4 px-md-5">
+      <div class="row g-4 mb-4">
+        <div class="col-md-4"><div class="footer-brand mb-2">RuAl Inmobiliaria</div><p class="footer-note">Servicio profesional en venta y renta de inmuebles en Jalisco.</p></div>
+        <div class="col-md-4"><h6 class="text-azul-rey fw-semibold mb-3" style="font-size:.8rem;">Contacto</h6><ul class="list-unstyled m-0 footer-note">
+          <li><i class="bi bi-telephone me-1"></i> <a href="tel:3333888019" class="text-decoration-none text-secondary">+52 333 388 8019</a></li>
+          <li><i class="bi bi-envelope me-1"></i> <a href="mailto:rualinmobiliariamx@gmail.com" class="text-decoration-none text-secondary">rualinmobiliariamx@gmail.com</a></li></ul></div>
+        <div class="col-md-4"><h6 class="text-azul-rey fw-semibold mb-3" style="font-size:.8rem;">Accesos rápidos</h6><ul class="list-unstyled m-0 footer-note">
+          <li><a href="https://inmobiliariarual.com/propiedades/" class="text-decoration-none text-secondary">Propiedades</a></li>
+          <li><a href="https://inmobiliariarual.com/contacto/" class="text-decoration-none text-secondary">Contacto</a></li>
+          <li><a href="/index.html#destacadas" class="text-decoration-none text-secondary">Destacadas</a></li></ul></div>
+      </div>
+      <div class="pt-3 mt-3 d-flex flex-column flex-sm-row gap-2 justify-content-between align-items-center border-top" style="border-color:rgba(0,0,0,.08) !important;">
+        <span class="footer-note">© 2025 RuAl Inmobiliaria</span>
+        <span class="footer-note">Headless WP + Front estático</span>
+      </div>
+    </div>
+  </footer>
+  <!-- Config + lógica -->
+  <script src="/assets/js/api-config.js"></script>
+  <script>
+  (function(){
+    const API_BASE_ROOT=(window.RUAL_API_BASE||'').replace(/\/$/,'');
+    const API_BASE=`${API_BASE_ROOT}/wp-json/rual/v1/propiedades`;
+    const grid=document.getElementById('prop-list');
+    const pager=document.getElementById('prop-pagination');
+    const form=document.getElementById('filters');
+    try { const disp = getComputedStyle(grid).display; if(disp !== 'flex'){ grid.classList.add('fallback-grid'); } } catch(e){}
+    let WP_PORT='';
+    try{const u=new URL(window.RUAL_API_BASE||'');WP_PORT=u.port||'';}catch(e){}
+    function normalize(u){if(!u) return u;try{const url=new URL(u);if(/^(localhost|127\.0\.0\.1)$/i.test(url.hostname)){url.hostname=window.location.hostname; if(WP_PORT) url.port=WP_PORT;} return url.toString();}catch(e){return u;}}
+    function esc(txt){ return String(txt||'').replace(/[&<>"']/g,m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+    function fmtPrice(raw){if(raw===undefined||raw===null||raw==='') return '';const n=Number(String(raw).replace(/[^0-9.]/g,''));if(!isFinite(n)||n<=0) return raw;return new Intl.NumberFormat('es-MX',{maximumFractionDigits:0}).format(n);}    
+    function isFeatured(v){ if(typeof v==='boolean') return v; if(typeof v==='number') return v===1; if(typeof v==='string') return ['1','true','on','yes','si','sí'].includes(v.toLowerCase()); return false; }
+    function buildCarousel(imgs,title,location,id,badge){
+      if(!imgs.length) return '';
+      const carId=`propCar-${id||Math.random().toString(36).slice(2)}`;
+      const indicators = imgs.length>1 ? (`<div class=\"carousel-indicators\">`
+        + imgs.map((_,i)=>`<button type=\"button\" data-bs-target=\"#${carId}\" data-bs-slide-to=\"${i}\" ${i===0?'class=\"active\" aria-current=\"true\"':''} aria-label=\"Slide ${i+1}\"></button>`).join('')
+        + `</div>`) : '';
+      return `\n        <div class=\"img-wrap\">\n          ${badge || ''}\n          <div id=\"${carId}\" class=\"carousel slide\" data-bs-ride=\"false\" data-bs-interval=\"false\" data-bs-touch=\"true\" data-bs-wrap=\"true\">\n            ${indicators}\n            <div class=\"carousel-inner\">\n              ${imgs.map((u,i)=>`<div class=\"carousel-item ${i===0?'active':''}\"><img src=\"${normalize(u)}\" alt=\"${esc(title)}\" loading=\"lazy\"></div>`).join('')}\n            </div>\n            ${imgs.length>1?`\n              <button class=\"carousel-control-prev\" type=\"button\" data-bs-target=\"#${carId}\" data-bs-slide=\"prev\">\n                <span class=\"carousel-control-prev-icon\" aria-hidden=\"true\"></span><span class=\"visually-hidden\">Anterior</span>\n              </button>\n              <button class=\"carousel-control-next\" type=\"button\" data-bs-target=\"#${carId}\" data-bs-slide=\"next\">\n                <span class=\"carousel-control-next-icon\" aria-hidden=\"true\"></span><span class=\"visually-hidden\">Siguiente</span>\n              </button>`:''}\n          </div>\n          ${location?`<a class=\"badge-status\" href=\"https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}\" target=\"_blank\" rel=\"noopener noreferrer\">${esc(location).substring(0,28)}</a>`:''}\n        </div>`;
+    }
+
+    // Añadir inicializador de carousels para asegurar swipe en móviles
+    function initCarousels(root){
+      const tryInit = ()=>{
+        if(!window.bootstrap || !window.bootstrap.Carousel){ setTimeout(tryInit,50); return; }
+        (root||document).querySelectorAll('.carousel').forEach(el=>{
+          try{ window.bootstrap.Carousel.getOrCreateInstance(el,{ interval:false, ride:false, touch:true, wrap:true }); }catch(e){}
+        });
+      };
+      tryInit();
+    }
+    function card(p){
+      const title=p.title||''; 
+      const link=p.slug?`/wp/propiedades/${p.slug}`:(p.link||'#');
+      const price=p.price||p.precio||''; const location=p.location||p.ubicacion||'';
+      const rec=Number(p.recamaras||0), ban=Number(p.banos||0), est=Number(p.estacionamientos||0);
+      const mc=p.metros_construccion||'', mt=p.metros_terreno||'';
+      const imgs=[]; if(p.featured_image_url) imgs.push(p.featured_image_url); if(Array.isArray(p.gallery)) p.gallery.forEach(u=>{ if(u && !imgs.includes(u)) imgs.push(u); });
+      const specsTop=[rec?`${rec} rec`:'' , ban?`${ban} baños`:'' , est?`${est} estac.`:''].filter(Boolean).join(' · ');
+      const specsBottom=[mc?`${mc} m² const.`:'' , mt?`${mt} m² terr.`:''].filter(Boolean).join(' · ');
+      const status=(p.status||p.estatus||'').toString().toLowerCase();
+      let opLabel='';
+      if(status==='venta') opLabel='<span class="badge-op">Venta</span>';
+      else if(status==='renta') opLabel='<span class="badge-op renta">Renta</span>';
+      return `<div class="col-12 col-sm-6 col-lg-4 d-flex">
+        <div class="property-card-floating w-100">
+          ${buildCarousel(imgs,title,location,p.id,opLabel)}<div class="body"><h3><a href="${link}" class="text-decoration-none">${esc(title)}</a></h3>${price?`<div class="price"><i class="bi bi-currency-dollar"></i>${fmtPrice(price)}</div>`:''}${specsTop?`<div class="meta">${esc(specsTop)}</div>`:''}${specsBottom?`<div class="specs">${esc(specsBottom)}</div>`:''}<div class="actions"><a href="${link}" class="btn btn-outline-azul-rey btn-sm">Detalle</a><a href="https://wa.me/523333888019" target="_blank" rel="noopener" class="btn btn-accent btn-sm"><i class="bi bi-whatsapp"></i></a></div></div>
+    </div>
+  </div>`;
+    }
+    function renderPagination(totalPages,current){ if(!totalPages||totalPages<=1){pager.innerHTML='';return;} let html=''; for(let i=1;i<=totalPages;i++){ html+=`<li class="page-item ${i===current?'active':''}"><a href="#" class="page-link" data-page="${i}">${i}</a></li>`;} pager.innerHTML=html; pager.querySelectorAll('a').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault(); load(parseInt(a.dataset.page,10)||1);});}); }
+    async function fetchWithTimeout(url, options = {}, timeout = 7000) {
+      return Promise.race([
+        fetch(url, options),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), timeout))
+      ]);
+    }
+    async function load(page=1, retries=2){
+      // Scroll al inicio de la página cuando se cambia de página
+      if(page > 1) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      
+      const fd=new FormData(form); const url=new URL(API_BASE); url.searchParams.set('per_page','15'); url.searchParams.set('page',String(page));
+      ['search','min_price','max_price','recamaras','banos','estacionamientos','tipo','status'].forEach(k=>{const v=fd.get(k); if(v) url.searchParams.set(k,String(v));});
+      try{
+        grid.innerHTML='<div class="col-12 text-center small text-secondary py-5">Cargando...</div>';
+        const res=await fetchWithTimeout(url.toString(), {}, 7000);
+        if (!res.ok) throw new Error('API error: ' + res.status);
+        const data=await res.json();
+        const items=Array.isArray(data.items)?data.items:[];
+        grid.innerHTML=items.length?items.map(card).join(''):'<div class="col-12 text-center small text-secondary py-5">No se encontraron propiedades.</div>';
+        // inicializar carousels añadidos dinámicamente (necesario para touch/swipe en móviles)
+        initCarousels(grid);
+        renderPagination(data.totalPages,data.currentPage);
+      }catch(e){
+        if (retries > 0) {
+          setTimeout(() => load(page, retries - 1), 1200);
+        } else {
+          console.warn('Error cargando propiedades:',e);
+          grid.innerHTML='<div class="col-12 text-center small text-danger py-5">Error al cargar propiedades.<br><button class="btn btn-outline-azul-rey btn-sm mt-2" onclick="location.reload()">Reintentar</button></div>';
+        }
+      }
+    }
+
+    // Mostrar/ocultar filtros extra
+    document.addEventListener('DOMContentLoaded',function(){
+      const btn=document.getElementById('toggleFiltersBtn'); const extra=document.getElementById('extraFilters');
+      if(btn && extra){ btn.addEventListener('click',function(){ const open=extra.classList.contains('open'); if(open){ extra.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent='Más filtros'; } else { extra.classList.add('open'); btn.setAttribute('aria-expanded','true'); btn.textContent='Ocultar filtros'; } }); }
+    });
+    form.addEventListener('submit',e=>{e.preventDefault(); load();});
+    if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',()=>load());} else { load(); }
+  })();
+  </script>
+  <script>
+  (function(){
+    const mapEl = document.getElementById('map');
+    if(!mapEl) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      if(entries[0].isIntersecting){
+        observer.disconnect();
+        loadLeaflet();
+      }
+    });
+    observer.observe(mapEl);
+
+    function loadLeaflet(){
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      document.head.appendChild(link);
+
+      const script1 = document.createElement('script');
+      script1.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      script1.onload = () => {
+        const script2 = document.createElement('script');
+        script2.src = 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js';
+        script2.onload = () => {
+          initMap();
+        };
+        document.head.appendChild(script2);
+      };
+      document.head.appendChild(script1);
+    }
+
+    function initMap(){
+      const map = L.map('map').setView([20.6767, -103.3876], 11); // Zoom inicial centrado en Guadalajara
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+      }).addTo(map);
+
+      const markers = L.markerClusterGroup({
+        maxClusterRadius: 30, // Radio más pequeño para menos agrupación
+        spiderfyOnMaxZoom: true,
+        showCoverageOnHover: false,
+        zoomToBoundsOnClick: true,
+        disableClusteringAtZoom: 11 // Desactiva clustering en zoom 11 o mayor
+      });
+      map.addLayer(markers);
+
+      // Función para calcular el centro inteligente basado en concentración de propiedades
+      function getSmartCenter(properties) {
+        if (!properties.length) return [20.6767, -103.3876]; // Default Guadalajara
+        
+        // Coordenadas de referencia de Guadalajara ZMG
+        const gdlCenter = { lat: 20.6767, lng: -103.3876 };
+        const gdlRadius = 0.3; // ~30km radio
+        
+        // Separar propiedades en ZMG y fuera de ZMG
+        const zmgProperties = [];
+        const outsideProperties = [];
+        
+        properties.forEach(p => {
+          const distance = Math.sqrt(
+            Math.pow(p.lat - gdlCenter.lat, 2) + 
+            Math.pow(p.lng - gdlCenter.lng, 2)
+          );
+          
+          if (distance <= gdlRadius) {
+            zmgProperties.push(p);
+          } else {
+            outsideProperties.push(p);
+          }
+        });
+        
+        // Si hay 3 o más propiedades en ZMG, centrar ahí
+        if (zmgProperties.length >= 3) {
+          const avgLat = zmgProperties.reduce((sum, p) => sum + p.lat, 0) / zmgProperties.length;
+          const avgLng = zmgProperties.reduce((sum, p) => sum + p.lng, 0) / zmgProperties.length;
+          return [avgLat, avgLng];
+        }
+        
+        // Si hay 2 propiedades en ZMG, también centrar ahí pero con zoom más amplio
+        if (zmgProperties.length >= 2) {
+          const avgLat = zmgProperties.reduce((sum, p) => sum + p.lat, 0) / zmgProperties.length;
+          const avgLng = zmgProperties.reduce((sum, p) => sum + p.lng, 0) / zmgProperties.length;
+          return [avgLat, avgLng];
+        }
+        
+        // Si hay pocas propiedades en ZMG, usar centro general
+        const avgLat = properties.reduce((sum, p) => sum + p.lat, 0) / properties.length;
+        const avgLng = properties.reduce((sum, p) => sum + p.lng, 0) / properties.length;
+        return [avgLat, avgLng];
+      }
+
+      window.RualMap = {
+        mapInstance: map,
+        markersGroup: markers,
+        initMap: initMap,
+        refreshMapMarkers: () => {
+          markers.clearLayers();
+          fetch(`${window.RUAL_API_BASE}/wp-json/rual/v1/propiedades?per_page=100`)
+            .then(r => r.json())
+            .then(data => {
+              const validProperties = [];
+              
+              data.items.forEach(p => {
+                if(p.lat && p.lng){
+                  const lat = parseFloat(p.lat);
+                  const lng = parseFloat(p.lng);
+                  validProperties.push({ lat, lng, ...p });
+                  
+                  const marker = L.marker([lat, lng]);
+                  marker.bindPopup(`<b>${p.title}</b><br><a href="${p.link}" target="_blank">Ver propiedad</a>`);
+                  markers.addLayer(marker);
+                }
+              });
+              
+              if(validProperties.length > 0){
+                const smartCenter = getSmartCenter(validProperties);
+                
+                // Coordenadas de referencia de Guadalajara ZMG
+                const gdlCenter = { lat: 20.6767, lng: -103.3876 };
+                const gdlRadius = 0.3;
+                
+                // Contar propiedades en ZMG
+                const zmgCount = validProperties.filter(p => {
+                  const distance = Math.sqrt(
+                    Math.pow(p.lat - gdlCenter.lat, 2) + 
+                    Math.pow(p.lng - gdlCenter.lng, 2)
+                  );
+                  return distance <= gdlRadius;
+                }).length;
+                
+                // Determinar zoom inteligente
+                let targetZoom = 11; // Default
+                if (zmgCount >= 5) {
+                  targetZoom = 12; // Zoom más cercano si hay muchas en ZMG
+                } else if (zmgCount >= 3) {
+                  targetZoom = 11; // Zoom medio
+                } else if (zmgCount >= 1) {
+                  targetZoom = 10; // Zoom más amplio para mostrar propiedades dispersas
+                } else {
+                  targetZoom = 9; // Zoom muy amplio si no hay propiedades en ZMG
+                }
+                
+                // Centrar el mapa en el punto inteligente
+                map.setView(smartCenter, targetZoom, { animate: true });
+                
+                // Mostrar todas las propiedades como un extra (botón para ver todas)
+                if (validProperties.length > zmgCount && zmgCount > 0) {
+                  // Agregar control personalizado para "Ver todas las propiedades"
+                  const viewAllControl = L.control({ position: 'topright' });
+                  viewAllControl.onAdd = function() {
+                    const div = L.DomUtil.create('div', 'leaflet-bar leaflet-control leaflet-control-custom');
+                    div.innerHTML = '<button style="background: white; border: none; padding: 8px 12px; cursor: pointer; font-size: 12px; border-radius: 4px;">Ver todas</button>';
+                    div.onclick = function() {
+                      map.fitBounds(markers.getBounds(), { 
+                        maxZoom: 12,
+                        padding: [20, 20]
+                      });
+                    };
+                    return div;
+                  };
+                  viewAllControl.addTo(map);
+                }
+              }
+            })
+            .catch(e => console.error('Error loading map markers:', e));
+        }
+      };
+
+      window.RualMap.refreshMapMarkers();
+      setInterval(window.RualMap.refreshMapMarkers, 5 * 60 * 1000); // 5 minutes for testing
+    }
+  })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

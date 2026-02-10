@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UrbanNest - Your Next Home</title>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+    :root {
+      --blue-accent: #2563eb;--yellow-accent: #f59e0b;}
+    body {
+      font-family: 'Spline Sans', sans-serif;
+    }
+    .hero-gradient {
+      background-image: linear-gradient(rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.8) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDkoEurHygTz2rqN4NDXFEjUNGcoSAAZy7mgFJBw7lnb0PUW7vutcBHu2-ebjNB6O_mK2wimAyp_DiktLixqZgEPPnZTt6hELg8k-zKY0XQOoAxPsuyX8VCUtMXUVqFbIUiLnXg24noM548RnY9ztbdeEhmu2a5KXiS8VGumkKyBlBcpjvyPQpHJ2Gt2cY5UbGEvA4j5PoEooz_LAfZJvvwyjf2crpYZmzp1Nxagi0X-zpVqqb2R6qtNop1sgj72cx7W8G51G4-V3oO");
+    }
+    .property-card {
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+    .property-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+<div class="flex flex-col min-h-screen">
+<header class="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-sm z-50 border-b border-gray-200">
+<nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<svg class="h-8 w-8 text-[var(--blue-accent)]" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5-10-5-10 5z"></path></svg>
+<h1 class="text-2xl font-bold text-gray-900">UrbanNest</h1>
+</div>
+<div class="hidden md:flex items-center gap-8 text-lg">
+<a class="text-gray-600 hover:text-[var(--blue-accent)] transition-colors" href="#">Buy</a>
+<a class="text-gray-600 hover:text-[var(--blue-accent)] transition-colors" href="#">Rent</a>
+<a class="text-gray-600 hover:text-[var(--blue-accent)] transition-colors" href="#">Sell</a>
+<a class="text-gray-600 hover:text-[var(--blue-accent)] transition-colors" href="#">Agents</a>
+</div>
+<div class="flex items-center gap-4">
+<a class="text-gray-600 hover:text-[var(--blue-accent)] transition-colors" href="#">Sign In</a>
+<button class="bg-[var(--blue-accent)] text-white px-6 py-2 rounded-full font-semibold hover:bg-blue-700 transition-colors shadow-sm">
+            Sign Up
+          </button>
+</div>
+</nav>
+</header>
+<main class="flex-grow">
+<section class="hero-gradient bg-cover bg-center pt-32 pb-20 text-center">
+<div class="container mx-auto px-6">
+<h1 class="text-5xl font-bold text-gray-900 mb-4">Find Your Dream Home</h1>
+<p class="text-xl text-gray-700 mb-10">We make finding the right home simple and stress-free.</p>
+<div class="max-w-2xl mx-auto bg-white rounded-full p-2 shadow-lg flex items-center">
+<input class="w-full text-lg border-none focus:ring-0 bg-transparent pl-4 text-gray-600 placeholder-gray-400" placeholder="Enter an address, city, or ZIP code" type="text"/>
+<button class="bg-[var(--yellow-accent)] text-white px-8 py-3 rounded-full font-semibold hover:bg-amber-500 transition-colors flex-shrink-0">
+              Search
+            </button>
+</div>
+</div>
+</section>
+<section class="py-20 bg-gray-50">
+<div class="container mx-auto px-6">
+<h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Featured Properties</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+<div class="property-card bg-white rounded-lg overflow-hidden">
+<img alt="Modern Apartment" class="w-full h-56 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnStfSOZv6ZY7l_xFkuuIHi-cYpBqQftgZ-ylAe9SND6Rzpg1hDTwFePtoPQtz6g04y-jeDMJXpWkUeW_RsJkiLM2YrdyfG1HGmSvpsUxc1AlwIMOo_M2eaw5HiGtXhWyqfr1KpV-NjMTd5kvReVhiecgQ7fc-SnP6GYvi3qF_XJxE_svvdxdsEbJv55-BPpEAdTIp-M-K9FvMUmwoA1FxG9MZkHaLFBjbMBUJIgCMZIySvEB79zn12gkwCboXdJJjTz7CaWc1a0XT"/>
+<div class="p-6">
+<p class="text-2xl font-bold text-gray-900 mb-2">$450,000</p>
+<p class="text-lg text-gray-800">Modern Apartment in Downtown</p>
+<p class="text-gray-600 mt-2">2 Beds | 2 Baths | 1,200 sqft</p>
+<a class="inline-block mt-4 text-[var(--blue-accent)] font-semibold hover:underline" href="#">View Details</a>
+</div>
+</div>
+<div class="property-card bg-white rounded-lg overflow-hidden">
+<img alt="Cozy Family Home" class="w-full h-56 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYF8fZvqz5u7CwgKOnTqStAaUGgCBsvNsR2nUJd9jSYUIMHY_cZgvsfiW83LUc8cIxEsVEgbMyIAyTlk2fjlmmT3vRTJjl8GchsmZKk55aoTAel4ZzVQ3cGqt_lrzMz7_z44bkHIKzc6hV4cnEL0PfDoJhnVue9uu67gxkQVNQJdM4OtvCLn9UFEFkGyiGhwiZ5c6Z7B2NZRQuBcpD_BqxozWekiQW2jNlna0sxnGYqVC7Pj4Z-NPuTOWAckF_kIVNxWO1TeItLhJV"/>
+<div class="p-6">
+<p class="text-2xl font-bold text-gray-900 mb-2">$600,000</p>
+<p class="text-lg text-gray-800">Cozy Family Home in Suburbs</p>
+<p class="text-gray-600 mt-2">3 Beds | 2.5 Baths | 2,100 sqft</p>
+<a class="inline-block mt-4 text-[var(--blue-accent)] font-semibold hover:underline" href="#">View Details</a>
+</div>
+</div>
+<div class="property-card bg-white rounded-lg overflow-hidden">
+<img alt="Luxury Condo" class="w-full h-56 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzlbyjaT4dyCpnI1UOSpXFmanWkzrVfIh9M_lJG2pwF1NYlt5RLF81SCrZYETEh9XmNlJa4w7S2UKmE1jZmbUwcJ5uHmsXEUj0KrtlWLpHxGMhFWzLhHrvzcQ4Q0SB-Yo3U5hM3pe7FI92U51OlpUioz6FMaoi0eVp_beqKcXYWyxCWjhOjN1NIGp0D7xYvp2eiRFPb-zQGI2AC1Gp_n1U35JMUHH5FHWlvZW8f6_l4ynQ0lSk764P6wWHCGhp3bFcjLGMq_RBG2Tl"/>
+<div class="p-6">
+<p class="text-2xl font-bold text-gray-900 mb-2">$1,200,000</p>
+<p class="text-lg text-gray-800">Luxury Condo with Ocean View</p>
+<p class="text-gray-600 mt-2">3 Beds | 3 Baths | 2,500 sqft</p>
+<a class="inline-block mt-4 text-[var(--blue-accent)] font-semibold hover:underline" href="#">View Details</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-white border-t border-gray-200">
+<div class="container mx-auto px-6 py-8 text-center text-gray-500">
+<p>© 2024 UrbanNest. All rights reserved.</p>
+</div>
+</footer>
+</div>
+
+</body></html>

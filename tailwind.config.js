@@ -1,8 +1,7 @@
 module.exports = {
   content: [
     "./index.html",
-    "./venta.html",
-    "./renta.html",
+    "./propiedades.html",
     "./contacto.html",
     "./js/**/*.js"
   ],

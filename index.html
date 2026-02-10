@@ -2,343 +2,598 @@
 <html lang="es">
 <head>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Fuente moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rual Inmobiliaria</title>
+  <title>RuAl Inmobiliaria | Venta y renta de inmuebles en Jalisco</title>
+  <meta name="description" content="Venta y renta de casas, departamentos y terrenos en Jalisco. Transparencia, rapidez y seguridad en cada operación. RuAl Inmobiliaria.">
+  <link rel="canonical" href="https://inmobiliariarual.com/">
+  <link rel="icon" type="image/x-icon" href="./assets/Rual.ico">
+  <!-- Open Graph -->
+  <meta property="og:title" content="RuAl Inmobiliaria | Venta y renta de inmuebles en Jalisco">
+  <meta property="og:description" content="Venta y renta de casas, departamentos y terrenos en Jalisco. Transparencia, rapidez y seguridad en cada operación.">
+  <meta property="og:image" content="https://inmobiliariarual.com/assets/Rual2.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://inmobiliariarual.com/">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RuAl Inmobiliaria | Venta y renta de inmuebles en Jalisco">
+  <meta name="twitter:description" content="Venta y renta de casas, departamentos y terrenos en Jalisco. Transparencia, rapidez y seguridad en cada operación.">
+  <meta name="twitter:image" content="https://inmobiliariarual.com/assets/Rual2.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="preconnect" href="https://inmobiliariarual.com">
+  <link rel="dns-prefetch" href="//inmobiliariarual.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
   <style>
-    .text-azul-rey {
-      color: #1a237e !important;
+    :root {
+      --color-primary:#1a237e; /* Azul principal */
+      --color-accent:#ffc107;  /* Amarillo secundario */
+      --color-bg:#ffffff;      /* Fondo base */
+      --color-soft:#f5f7fb;    /* Fondo suave secciones */
+      --radius:20px;
+      --shadow-sm:0 2px 4px rgba(0,0,0,.06);
+      --shadow-md:0 6px 18px -4px rgba(15,23,42,.15);
+      --shadow-hover:0 12px 28px -6px rgba(15,23,42,.22);
     }
-    .bg-azul-rey {
-      background-color: #1a237e !important;
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--color-bg); color:#334155; }
+    .text-azul-rey { color: var(--color-primary) !important; }
+    .bg-azul-rey { background-color: var(--color-primary) !important; }
+    .btn-outline-azul-rey { color: var(--color-primary); border-color: var(--color-primary); }
+    .btn-outline-azul-rey:hover, .btn-outline-azul-rey:focus { background: var(--color-primary); color:#fff; }
+    .btn-accent { background: var(--color-accent); color:#1a237e; font-weight:600; }
+    .btn-accent:hover { background:#ffca2c; color:#1a237e; }
+    .btn-habla-asesor {
+      background: rgba(255,255,255,0.85) !important;
+      color: var(--color-primary) !important;
+      border: 1.5px solid var(--color-primary) !important;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(26,35,126,0.07);
+      transition: background 0.2s, color 0.2s;
     }
-    .border-azul-rey {
-      border-color: #1a237e !important;
+    .btn-habla-asesor:hover, .btn-habla-asesor:focus {
+      background: var(--color-primary) !important;
+      color: #fff !important;
     }
-    /* Fondo ligero usado en tarjetas (igual que en la sección 'Buscas hogar') */
-    .card-bg-light {
-      background-color: #EBFCFF !important;
-    }
-    /* Logo responsivo: más pequeño en móviles, grande en desktop */
-    .logo {
-      height: auto;
-      max-height: 80px;
-      width: auto;
-    }
-    @media (min-width: 768px) {
-      .logo { max-height: 250px; }
-    }
-    @keyframes float {
-      0% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-      100% { transform: translateY(0); }
-    }
-    .animate-float { animation: float 2s ease-in-out infinite; }
-    .delay-100 { animation-delay: 0.3s; }
-    .delay-200 { animation-delay: 0.6s; }
-    .btn-outline-azul-rey { color: #1a237e; border-color: #1a237e; }
-    .btn-outline-azul-rey:hover, .btn-outline-azul-rey:focus { background-color: #1a237e; color: #fff; }
-    header { background: url('./assets/edificio.jpg') center 40%/cover no-repeat; min-height: 260px; }
-    .overlay { background: rgba(255,255,255,0.35); position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
-    .header-content { position: relative; z-index: 2; }
-    body.bg-gray-50 { background-color: #DDE7EB !important; }
-    /* Cursor pointer para tarjetas interactivas */
-    .property-card { cursor: pointer; }
-    /* Modal carousel imagenes */
-    .modal-body .carousel-item img { width:100%; height:70vh; object-fit:cover; }
 
-    /* Destacadas: sacar flechas a los costados de la página */
-    #carouselDestacadas { position: relative; overflow: visible; }
-    #carouselDestacadas .carousel-control-prev,
-    #carouselDestacadas .carousel-control-next {
-      width: 3rem; height: 3rem; border-radius: 999px; background: rgba(0,0,0,0.35);
-      top: 50%; transform: translateY(-50%);
-      z-index: 3;
+    /* Header */
+    header.site-header { position:fixed; top:0; left:0; right:0; z-index:50; backdrop-filter: blur(14px); background:rgba(255,255,255,.82); border-bottom:1px solid rgba(0,0,0,.06); }
+    .site-header .logo { height:48px; width:auto; }
+
+    /* Hero */
+    .hero { min-height:66vh; display:flex; align-items:center; position:relative; padding-top:5rem; }
+    .hero-media { position:absolute; inset:0; overflow:hidden; z-index:-1; }
+    .hero-media::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(255,255,255,0.75) 0%, rgba(255,255,255,.95) 60%, #ffffff 100%); }
+    .hero-media img { width:100%; height:100%; object-fit:cover; filter:brightness(.9); }
+    .hero-content { max-width:880px; margin:0 auto; text-align:center; }
+    .hero h1 { font-weight:700; letter-spacing:-.5px; font-size:clamp(2rem,6vw,3.25rem); color:var(--color-primary); margin-bottom:1rem; }
+    .hero p.lead { font-size:clamp(1rem,2.6vw,1.25rem); color:#ffffff; margin-bottom:2rem; }
+    .quick-actions { display:flex; flex-wrap:wrap; gap:.75rem; justify-content:center; }
+
+    /* Featured / Properties cards */
+    .properties-section h2 { font-size:1.9rem; font-weight:600; }
+    .property-card-floating { position:relative; background:#fff; border:0; border-radius:18px; box-shadow:var(--shadow-md); overflow:hidden; transition:box-shadow .35s ease, transform .35s ease; display:flex; flex-direction:column; }
+    .property-card-floating:hover { box-shadow:var(--shadow-hover); transform:translateY(-6px); }
+    .property-card-floating .img-wrap { aspect-ratio:4/3; position:relative; overflow:hidden; }
+    .property-card-floating .carousel,.property-card-floating .carousel-inner,.property-card-floating .carousel-item{height:100%;}
+    .property-card-floating .carousel{ touch-action: pan-y; }
+    .property-card-floating .carousel-item img{width:100%;height:100%;object-fit:cover;}
+
+    /* Badges styles */
+    .badge-op {
+      display:inline-block;
+      font-size:.65rem;
+      font-weight:600;
+      letter-spacing:.3px;
+      border-radius:4px;
+      padding:.3rem .55rem;
+      background:var(--color-soft);
+      color:var(--color-primary);
+      border:1px solid var(--color-primary);
+      text-transform:uppercase;
+      box-shadow:0 1px 4px rgba(26,35,126,0.08);
+      width:auto;
     }
-    #carouselDestacadas .carousel-control-prev { left: -3.5rem; }
-    #carouselDestacadas .carousel-control-next { right: -3.5rem; }
-    @media (max-width: 992px){
-      #carouselDestacadas .carousel-control-prev { left: -1.25rem; }
-      #carouselDestacadas .carousel-control-next { right: -1.25rem; }
+    .badge-op.renta { 
+      color:#fff; 
+      background:var(--color-accent); 
+      border-color:var(--color-accent); 
     }
-    /* Indicadores del carrusel principal */
-    #carouselDestacadas .carousel-indicators { bottom: -20px; }
-    #carouselDestacadas .carousel-indicators [data-bs-target]{ width:10px; height:10px; border-radius:50%; background-color:#cfd8dc; }
-    #carouselDestacadas .carousel-indicators .active{ background-color:#1a237e; }
-    /* Dots para carruseles dentro de tarjetas */
-    .card .carousel-indicators { position:absolute; bottom:8px; left:50%; transform:translateX(-50%); margin:0; }
-    .card .carousel-indicators [data-bs-target]{ width:8px; height:8px; border-radius:50%; background-color: rgba(255,255,255,0.85); border:0; margin:0 3px; }
-    .card .carousel-indicators .active{ background-color:#1a237e; }
+    /* Etiqueta de operación (venta/renta) siempre a la derecha */
+    .property-card-floating .badge-op {
+      position: absolute;
+      top: .65rem;
+      right: .65rem;
+      background: var(--color-accent);
+      color: var(--color-primary);
+      font-size: .65rem;
+      letter-spacing: .3px;
+      padding: .35rem .75rem;
+      border-radius: 4px;
+      font-weight: 600;
+      text-transform: uppercase;
+      box-shadow: 0 2px 4px rgba(0,0,0,.1);
+      z-index: 5;
+    }
+    /* Etiqueta destacada bajo la imagen */
+    .property-card-floating .badge-featured {
+      display: inline-block;
+      background: var(--color-soft);
+      color: var(--color-primary);
+      font-size: .65rem;
+      letter-spacing: .3px;
+      padding: .35rem .75rem;
+      border-radius: 4px;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: .75rem;
+    }
+
+    /* Indicadores (puntos) solo en móvil */
+    .property-card-floating .carousel-indicators{ position:absolute; bottom:.4rem; left:0; right:0; margin:0; gap:.25rem; }
+    .property-card-floating .carousel-indicators [data-bs-target]{ width:.35rem; height:.35rem; border-radius:50%; background:rgba(255,255,255,.85); border:0; }
+    .property-card-floating .carousel-indicators .active{ background:#fff; }
+    @media (min-width:575.98px){ .property-card-floating .carousel-indicators{ display:none; } }
+
+    /* Flechas centradas (PC) y ocultas en móvil - estilo blanco minimalista */
+    .property-card-floating .carousel-control-prev,
+    .property-card-floating .carousel-control-next{
+      width:2.4rem; height:2.4rem; top:50% !important; bottom:auto !important; transform:translateY(-50%) !important;
+      display:flex; align-items:center; justify-content:center; background:transparent; border-radius:50%;
+    }
+    .property-card-floating .carousel-control-prev{left:.5rem;}
+    .property-card-floating .carousel-control-next{right:.5rem;}
+    .property-card-floating .carousel-control-prev-icon,
+    .property-card-floating .carousel-control-next-icon{
+      width:1.2rem; height:1.2rem; background-repeat:no-repeat; background-position:center; background-size:100% 100%; filter:none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'><path d='M15 19l-7-7 7-7'/></svg>");
+    }
+    .property-card-floating .carousel-control-next-icon{ transform:rotate(180deg); }
+    .property-card-floating .carousel-control-prev:hover,
+    .property-card-floating .carousel-control-next:hover{ background:rgba(255,255,255,0.06); }
+    @media (max-width:575.98px){
+      .property-card-floating .carousel-control-prev,
+      .property-card-floating .carousel-control-next{ display:none; }
+    }
+
+    /* Tipografía de tarjetas igual que en propiedades */
+    .property-card-floating .body{padding:.95rem 1rem 1.05rem;display:flex;flex-direction:column;flex-grow:1;}
+    .property-card-floating h3{font-size:.95rem;font-weight:600;margin:0 0 .3rem;line-height:1.25;color:var(--color-primary);}
+    .property-card-floating h3 a {
+      color: var(--color-primary) !important;
+    }
+    .property-card-floating .price{font-size:1rem;font-weight:700;color:var(--color-accent);margin:0 0 .35rem;display:flex;align-items:center;gap:.25rem;}
+    .property-card-floating .meta{font-size:.58rem;font-weight:500;text-transform:uppercase;letter-spacing:.5px;color:#64748b;display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:.45rem;}
+    .property-card-floating .specs{font-size:.65rem;color:#475569;display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:.55rem;}
+    .property-card-floating .actions{margin-top:auto;display:flex;gap:.45rem;}
+    .property-card-floating .actions a{flex:1;}
+
+    /* Section spacing */
+    section { scroll-margin-top:110px; }
+    .section-head { display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap; margin-bottom:1.5rem; }
+    .section-head h2 { margin:0; font-weight:600; letter-spacing:-.5px; }
+
+    /* Footer */
+    footer.site-footer { background:#ffffff; padding:3.5rem 0 2rem; border-top:1px solid rgba(0,0,0,.06); }
+    .footer-brand { font-weight:600; font-size:1.15rem; color:var(--color-primary); }
+    .footer-note { font-size:.75rem; color:#64748b; }
+
+    /* Responsive tweaks */
+    @media (min-width:992px){ .hero-content { padding-top:1rem; } }
+    @media (max-width:640px){ .quick-actions { flex-direction:column; } }
+
+    /* Servicios - Diseño mejorado con más presencia */
+    .services-grid { 
+      display:grid; 
+      gap:2rem; 
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); 
+    }
+    .service-item { 
+      background:#fff; 
+      padding:2rem 1.75rem; 
+      border-radius:20px; 
+      border:2px solid rgba(26,35,126,0.08); 
+      box-shadow:0 4px 12px rgba(26,35,126,0.06); 
+      display:flex; 
+      flex-direction:column;
+      gap:1rem; 
+      align-items:flex-start; 
+      transition:all .35s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .service-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 0;
+      background: var(--color-accent);
+      transition: height .35s ease;
+    }
+    .service-item:hover { 
+      border-color:var(--color-primary); 
+      box-shadow:0 8px 24px rgba(26,35,126,0.12);
+      transform:translateY(-4px);
+    }
+    .service-item:hover::before {
+      height: 100%;
+    }
+    .service-item i { 
+      font-size:2.5rem; 
+      color:var(--color-primary);
+      background:var(--color-soft);
+      width:70px;
+      height:70px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:16px;
+      transition:all .35s ease;
+    }
+    .service-item:hover i {
+      background:var(--color-primary);
+      color:#fff;
+      transform:scale(1.1);
+    }
+    .service-item h3 { 
+      font-size:1.15rem; 
+      margin:0; 
+      font-weight:600; 
+      color:var(--color-primary);
+      line-height:1.3;
+    }
+    .service-item p { 
+      font-size:.95rem; 
+      line-height:1.6; 
+      margin:0; 
+      color:#475569;
+      flex-grow:1;
+    }
+    .service-item .contact-info {
+      margin-top:.5rem;
+      padding-top:.75rem;
+      border-top:1px solid rgba(0,0,0,.06);
+      width:100%;
+    }
+    .service-item .contact-info strong {
+      display:block;
+      color:var(--color-primary);
+      font-size:.9rem;
+      margin-bottom:.25rem;
+    }
+    .service-item .contact-info span {
+      color:#64748b;
+      font-size:.85rem;
+    }
+    
+    /* Responsive para servicios */
+    @media (min-width:992px){ 
+      .services-grid { 
+        grid-template-columns:repeat(3,1fr); 
+      } 
+    }
+    @media (max-width:767px){ 
+      .services-grid { 
+        grid-template-columns:1fr; 
+        gap:1.5rem;
+      }
+      .service-item {
+        padding:1.5rem 1.25rem;
+      }
+      .service-item i {
+        font-size:2rem;
+        width:60px;
+        height:60px;
+      }
+    }
+
+    /* Carrusel en tarjetas destacadas */
+    .property-card-floating .img-wrap { aspect-ratio:4/3; }
+    .property-card-floating .carousel,.property-card-floating .carousel-inner,.property-card-floating .carousel-item{height:100%;}
+    .property-card-floating .carousel-item img{width:100%;height:100%;object-fit:cover;}
+
+    /* Fallback grid condicional */
+    #featuredGrid.fallback-grid { display:grid; gap:1.5rem; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }
+    #featuredGrid.fallback-grid > [class*='col-'] { width:100%; }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2Y79PW27R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Q2Y79PW27R');
+  </script>
 </head>
-<body class="bg-gray-50">
-  <header class="p-4 d-flex flex-column flex-md-row align-items-start align-md-center justify-content-between bg-white shadow position-relative">
-    <div class="overlay"></div>
-    <div class="header-content d-flex align-items-center gap-3 text-decoration-none">
-      <a href="index.html" class="d-flex align-items-center gap-3 text-decoration-none">
-        <img src="./assets/Rual2.png" alt="Logo Rual" class="logo">
-        <span class="fw-bold text-azul-rey fs-2">Rual Inmobiliaria</span>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container px-4 px-md-5 py-3 d-flex align-items-center justify-content-between">
+      <a href="/" class="d-flex align-items-center gap-2 text-decoration-none">
+        <img src="./assets/Rual2.png" alt="RuAl Inmobiliaria" class="logo" height="48" width="160" loading="eager">
+        <span class="fw-semibold text-azul-rey d-none d-sm-inline" style="letter-spacing:-.5px;">RuAl Inmobiliaria</span>
       </a>
+      <nav class="d-flex align-items-center gap-2">
+        <a href="https://inmobiliariarual.com/propiedades/" class="btn btn-soft">Propiedades</a>
+        <a href="https://inmobiliariarual.com/contacto/" class="btn btn-soft">Contacto</a>
+        <a href="https://wa.me/523333888019" class="btn btn-accent d-none d-md-inline-flex" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-1"></i>WhatsApp</a>
+      </nav>
     </div>
-    <nav class="d-flex gap-2 position-relative justify-content-center mt-3 mt-md-0" style="z-index:2;">
-      <a href="renta.html" class="btn btn-outline-azul-rey fw-semibold">Renta</a>
-      <a href="venta.html" class="btn btn-outline-azul-rey fw-semibold">Venta</a>
-      <a href="contacto.html" class="btn btn-outline-azul-rey fw-semibold">Contacto</a>
-    </nav>
   </header>
-  <main class="p-4">
-    <!-- Sección: ¿Buscas o quieres vender/rentar? -->
-    <section class="mb-5">
-      <div class="container">
-        <div class="row g-4 align-items-stretch">
-          <div class="col-md-6">
-            <div class="card h-100 rounded p-0 border border-primary" style="background-color: #EBFCFF;">
-              <div class="row g-0 h-100">
-                <div class="col-5 d-flex align-items-center" style="overflow: hidden;">
-                  <img src="./assets/casa2.jpg" alt="Buscar hogar" class="img-fluid h-100" style="object-fit: cover; width:100%;">
-                </div>
-                <div class="col-7">
-                  <div class="card-body">
-                    <h3 class="fw-bold text-azul-rey fs-5">¿Estás buscando tu nuevo hogar?</h3>
-                    <p class="text-secondary mb-3">Explora nuestras opciones en venta y renta. Filtra por zona, precio y tipo de propiedad para encontrar lo que buscas.</p>
-                    <a href="renta.html" class="btn btn-outline-azul-rey me-2">Ver en renta</a>
-                    <a href="venta.html" class="btn bg-azul-rey text-white">Ver en venta</a>
-                  </div>
-                </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-media">
+      <img src="./assets/pexels-heyho-8134848.jpg" alt="Hero" loading="lazy" width="1920" height="1080">
+    </div>
+    <div class="hero-content px-4">
+      <h1>Encuentra tu próximo hogar</h1>
+      <p class="lead">Venta y renta de inmuebles en Jalisco. Transparencia, rapidez y seguridad en cada operación.</p>
+      <div class="quick-actions">
+        <a href="https://inmobiliariarual.com/propiedades/" class="btn btn-accent px-4 py-2 rounded-pill"><i class="bi bi-search me-1"></i> Ver Propiedades</a>
+        <a href="https://inmobiliariarual.com/contacto/" class="btn btn-outline-azul-rey px-4 py-2 rounded-pill btn-habla-asesor">Habla con un asesor</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Propiedades Destacadas -->
+    <section class="py-5 properties-section" id="destacadas">
+      <div class="container px-4 px-md-5">
+        <div class="section-head">
+          <h2 class="text-azul-rey">Propiedades Destacadas</h2>
+          <a href="https://inmobiliariarual.com/propiedades/" class="btn btn-outline-azul-rey btn-sm">Ver todas</a>
+        </div>
+        <div id="featuredGrid" class="row g-4" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="py-5" id="servicios">
+      <div class="container px-4 px-md-5">
+        <div class="section-head mb-4"><h2 class="text-azul-rey">Nuestros Servicios</h2></div>
+        <div class="services-grid">
+          <div class="service-item">
+            <i class="bi bi-house-door"></i>
+            <div>
+              <h3>Venta y Renta de Inmuebles</h3>
+              <p>Te apoyamos con el proceso de: promoción, visitas, investigaciones, negociaciones y trámites seguros de tu inmueble.</p>
+            </div>
+          </div>
+          <div class="service-item">
+            <i class="bi bi-clipboard-check"></i>
+            <div>
+              <h3>Administración en Arrendamientos</h3>
+              <p>Lo hacemos todo por ti: cobranza de renta, trato con inquilinos, mantenimientos y tema de servicios.</p>
+            </div>
+          </div>
+          <div class="service-item">
+            <i class="bi bi-bank"></i>
+            <div>
+              <h3>Gestoría de Infonavit / Créditos Hipotecarios</h3>
+              <p>Te ayudamos con tu trámite de Infonavit y gestión bancaria. Contamos con un gestor profesional que te acompaña en todo el proceso hasta la aprobación de tu crédito.</p>
+              <div class="contact-info">
+                <strong>Julio García</strong>
+                <span>Tel: 3310191451</span>
               </div>
             </div>
           </div>
-          <div class="col-md-6">
-            <div class="card h-100 rounded p-0 border border-primary" style="background-color: #EBFCFF;">
-              <div class="row g-0 h-100">
-                <div class="col-5 d-flex align-items-center order-md-2" style="overflow: hidden;">
-                  <img src="./assets/casa3.jpg" alt="Vender o rentar" class="img-fluid h-100" style="object-fit: cover; width:100%;">
-                </div>
-                <div class="col-7 order-md-1">
-                  <div class="card-body">
-                    <h3 class="fw-bold text-azul-rey fs-5">¿Quieres vender o rentar tu casa?</h3>
-                    <p class="text-secondary mb-3">Te ayudamos a publicar y promocionar tu propiedad. Contáctanos para una valoración y gestión completa.</p>
-                    <a href="contacto.html" class="btn btn-outline-azul-rey me-2">Contactar</a>
-                    <a href="contacto.html" class="btn bg-azul-rey text-white">Solicitar valoración</a>
-                  </div>
-                </div>
-              </div>
+          <div class="service-item">
+            <i class="bi bi-graph-up"></i>
+            <div>
+              <h3>Opiniones de Valor</h3>
+              <p>Estimación profesional del valor de tu inmueble para decisiones informadas.</p>
+            </div>
+          </div>
+          <div class="service-item">
+            <i class="bi bi-shield-check"></i>
+            <div>
+              <h3>Asesoría Legal y Contable</h3>
+              <p>Revisión de documentos, contratos y cumplimiento fiscal en tus operaciones.</p>
+            </div>
+          </div>
+          <div class="service-item">
+            <i class="bi bi-tools"></i>
+            <div>
+              <h3>Mantenimiento de Obra Civil</h3>
+              <p>Soluciones de mantenimiento y mejoras para conservar tu patrimonio.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <section>
-      <h2 class="fs-4 fw-semibold mb-4 text-azul-rey">Propiedades Destacadas</h2>
-      <div id="carouselDestacadas" class="carousel slide mb-5 mx-auto" style="max-width: 1500px;" data-bs-touch="true" data-bs-interval="false">
-        <div class="carousel-indicators"></div>
-        <div class="carousel-inner"><!-- Será llenado dinámicamente --></div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselDestacadas" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Anterior</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselDestacadas" data-bs-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Siguiente</span>
-        </button>
-      </div>
-    </section>
-    <section class="mt-10">
-      <h2 class="fs-4 fw-semibold mb-2 text-azul-rey">¿Quiénes somos?</h2>
-      <p class="mb-2 text-secondary">En Rual Inmobiliaria ofrecemos venta y renta de casas, terrenos y bodegas en toda la Zona Metropolitana de Guadalajara. Nuestro equipo te acompaña en cada paso para encontrar la mejor opción para ti.</p>
-      <p class="mb-2 text-secondary">Contáctanos para asesoría personalizada y atención profesional.</p>
-      <div class="row mt-4 g-4">
-        <div class="col-md rounded p-4 border border-primary" style="background-color: #DDE7EB;">
-          <h3 class="fw-bold text-azul-rey mb-1">Teléfono / WhatsApp</h3>
-          <a href="https://wa.me/523313089360" class="text-azul-rey fw-bold">331 308 9360</a>
-        </div>
-        <div class="col-md rounded p-4 border border-primary" style="background-color: #DDE7EB;">
-          <h3 class="fw-bold text-azul-rey mb-1">Correo</h3>
-          <a href="mailto:rualinmobiliaria@gmail.com" class="text-azul-rey fw-bold">rualinmobiliaria@gmail.com</a>
+
+    <!-- CTA Final -->
+    <section class="py-5" id="cta" style="background:linear-gradient(135deg,#f8fafc 0%,#ffffff 100%);">
+      <div class="container px-4 px-md-5 text-center">
+        <h2 class="text-azul-rey mb-3" style="font-weight:600;">¿Listo para dar el siguiente paso?</h2>
+        <p class="mb-4" style="max-width:680px; margin:0 auto;">Publica tu propiedad con nosotros o encuentra el hogar ideal. Nuestro equipo te acompaña en cada etapa.</p>
+        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+          <a href="https://inmobiliariarual.com/contacto/" class="btn btn-accent px-4 py-2 rounded-pill"><i class="bi bi-send me-1"></i> Contactar</a>
+          <a href="https://inmobiliariarual.com/propiedades/" class="btn btn-outline-azul-rey px-4 py-2 rounded-pill">Explorar propiedades</a>
         </div>
       </div>
     </section>
   </main>
-  <footer class="p-4 text-azul-rey bg-warning mt-5">© 2025 Rual Inmobiliaria</footer>
-  <script>
-    // No se requiere JS personalizado, Bootstrap Carousel funciona automáticamente con los controles y data-bs-ride.
-  </script>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container px-4 px-md-5">
+      <div class="row g-4 mb-4">
+        <div class="col-md-4">
+          <div class="footer-brand mb-2">RuAl Inmobiliaria</div>
+          <p class="footer-note">Servicio profesional en venta y renta de inmuebles en Jalisco.</p>
+          <div class="d-flex gap-3 mt-2">
+            <a href="https://wa.me/523333888019" target="_blank" class="text-azul-rey" aria-label="WhatsApp"><i class="bi bi-whatsapp fs-4"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=100063596994655" target="_blank" class="text-azul-rey" aria-label="Facebook"><i class="bi bi-facebook fs-4"></i></a>
+            <a href="https://www.instagram.com/rualinmobiliariamexico/" target="_blank" class="text-azul-rey" aria-label="Instagram"><i class="bi bi-instagram fs-4"></i></a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-azul-rey fw-semibold mb-3">Contacto</h6>
+            <ul class="list-unstyled small m-0 text-secondary">
+              <li><i class="bi bi-telephone me-1"></i> <a href="tel:3333888019" class="text-decoration-none text-secondary">+52 333 388 8019</a></li>
+              <li><i class="bi bi-envelope me-1"></i> <a href="mailto:rualinmobiliariamx@gmail.com" class="text-decoration-none text-secondary">rualinmobiliariamx@gmail.com</a></li>
+            </ul>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-azul-rey fw-semibold mb-3">Accesos rápidos</h6>
+          <ul class="list-unstyled small m-0">
+            <li><a href="https://inmobiliariarual.com/propiedades/" class="text-decoration-none text-secondary">Propiedades</a></li>
+            <li><a href="https://inmobiliariarual.com/contacto/" class="text-decoration-none text-secondary">Contacto</a></li>
+            <li><a href="#destacadas" class="text-decoration-none text-secondary">Destacadas</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-3 mt-3 d-flex flex-column flex-sm-row gap-2 justify-content-between align-items-center border-top" style="border-color:rgba(0,0,0,.08) !important;">
+        <span class="footer-note">© 2025 RuAl Inmobiliaria</span>
+        <span class="footer-note">Construido con enfoque Headless WP + Front estático</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Config -->
   <script src="./assets/js/api-config.js"></script>
   <script>
-    // Galería modal para cada propiedad (se mantiene)
-    document.querySelectorAll('.property-card').forEach(card => {
-      card.addEventListener('click', function(e){
-        if (e.target.closest('a') || e.target.closest('button')) return;
-        const files = (this.dataset.gallery || '').split(',').map(s=>s.trim()).filter(Boolean);
-        if (!files.length) return;
-        const title = this.dataset.title || '';
-        const inner = document.getElementById('propertyGalleryInner');
-        if(!inner) return;
-        inner.innerHTML = '';
-        files.forEach((f,i)=>{
-          const div = document.createElement('div');
-          div.className = 'carousel-item' + (i===0? ' active':'');
-          const img = document.createElement('img');
-          img.src = './assets/' + f;
-          img.alt = title + ' - ' + (i+1);
-          img.loading = 'lazy';
-          div.appendChild(img);
-          inner.appendChild(div);
-        });
-        const titleEl = document.getElementById('propertyGalleryTitle');
-        if(titleEl) titleEl.textContent = title;
-        if(window.bootstrap){
-          const modal = new bootstrap.Modal(document.getElementById('propertyGalleryModal'));
-          modal.show();
-        }
-      });
-      card.addEventListener('keypress', function(e){ if(e.key==='Enter' && !e.target.closest('a') && !e.target.closest('button')){ this.click(); } });
-    });
-  </script>
-  <script>
-    // Cargar propiedades destacadas desde WP y poblar el carrusel
     (function(){
-      const API_BASE = (window.RUAL_API_BASE || '').replace(/\/$/, '');
-      const API = `${API_BASE}/wp-json/rual/v1/propiedades?featured=1&per_page=9&page=1`;
-      const inner = document.querySelector('#carouselDestacadas .carousel-inner');
-      if(!inner) return;
-      const carEl = document.getElementById('carouselDestacadas');
-      const indicatorsEl = carEl ? carEl.querySelector('.carousel-indicators') : null;
-
-      // Normaliza URLs de WP para funcionar desde móvil en la misma red
-      let WP_PORT = '';
-      (function(){
-        try{ const u = new URL(window.RUAL_API_BASE || ''); WP_PORT = u.port || ''; }catch(e){}
-      })();
-      function normalizeWpUrl(u){
-        if(!u) return u;
-        try{
-          const url = new URL(u);
-          if(/^(localhost|127\.0\.0\.1)$/i.test(url.hostname)){
-            url.hostname = window.location.hostname;
-            if(WP_PORT) url.port = WP_PORT;
-          }
-          return url.toString();
-        }catch(e){ return u; }
+      // Determina un origen seguro para el API. Forzamos el host canónico para evitar CORS y concatenaciones erróneas.
+      let API_BASE = '';
+      try {
+        if (window.RUAL_API_BASE && typeof window.RUAL_API_BASE === 'string' && window.RUAL_API_BASE.trim()) {
+          // Usa solo el origin si el cliente provee RUAL_API_BASE
+          API_BASE = new URL(window.RUAL_API_BASE).origin;
+        } else {
+          // Por defecto usa el host canónico (no-www)
+          API_BASE = 'https://inmobiliariarual.com';
+        }
+      } catch (err) {
+        API_BASE = 'https://inmobiliariarual.com';
       }
-      function chunk(arr, size){
-        const out = [];
-        for(let i=0;i<arr.length;i+=size){ out.push(arr.slice(i, i+size)); }
-        return out;
-      }
-      function formatPrice(raw){
-        if(raw === undefined || raw === null || raw === '') return '';
-        const n = Number(String(raw).replace(/[^0-9.]/g, ''));
-        if(!isFinite(n) || n <= 0) return String(raw);
-        return new Intl.NumberFormat('es-MX', { maximumFractionDigits: 0 }).format(n);
-      }
-      // Helper: iconos Bootstrap via sprite SVG (más reliable que webfont)
-      function bi(name){
-        return `<svg class="me-1" width="16" height="16" fill="currentColor" aria-hidden="true"><use href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/bootstrap-icons.svg#${name}"></use></svg>`;
+      // Fallback definitivo: usar siempre el host público canónico para las llamadas al REST
+      // WordPress está servido en /wp, usar esa ruta para evitar 404
+      const API_BASE_SAFE = 'https://inmobiliariarual.com/wp';
+      const API = `${API_BASE_SAFE}/wp-json/rual/v1/propiedades?featured=1&per_page=9&page=1`;
+      const grid = document.getElementById('featuredGrid');
+      if(!grid) return;
+      // Fallback si .row no está en flex
+      try { const disp = getComputedStyle(grid).display; if(disp !== 'flex'){ grid.classList.add('fallback-grid'); } } catch(e){}
+      let WP_PORT='';
+      try{ const u=new URL(window.RUAL_API_BASE||''); WP_PORT=u.port||''; }catch(e){}
+      function normalize(u){ try{ const url=new URL(u); if(/^(localhost|127\.0\.0\.1)$/i.test(url.hostname)){ url.hostname=window.location.hostname; if(WP_PORT) url.port=WP_PORT; } return url.toString(); }catch(e){ return u; } }
+      function esc(txt){ return String(txt||'').replace(/[&<>"']/g,m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+      function fmtPrice(raw){ if(raw===undefined||raw===null||raw==='') return ''; const n=Number(String(raw).replace(/[^0-9.]/g,'')); if(!isFinite(n)||n<=0) return raw; return new Intl.NumberFormat('es-MX',{maximumFractionDigits:0}).format(n); }
+      function isFeatured(v){ if(typeof v==='boolean') return v; if(typeof v==='number') return v===1; if(typeof v==='string') return ['1','true','on','yes','si','sí'].includes(v.toLowerCase()); return false; }
+      function buildCarousel(imgs,title,location,id,badge){
+        if(!imgs.length) return '';
+        const carId = `featCar-${id||Math.random().toString(36).slice(2)}`;
+        const indicators = imgs.length>1 ? (`<div class=\"carousel-indicators\">`
+          + imgs.map((_,i)=>`<button type=\"button\" data-bs-target=\"#${carId}\" data-bs-slide-to=\"${i}\" ${i===0?'class=\"active\" aria-current=\"true\"':''} aria-label=\"Slide ${i+1}\"></button>`).join('')
+          + `</div>`) : '';
+        return `<div class=\"img-wrap\">`
+          + (badge || '')
+          + (location ? `<a href="https://www.google.com/maps/search/${encodeURIComponent(location)}" target="_blank" class="badge-op" style="position:absolute;left:.65rem;top:.65rem;z-index:5;background:rgba(255,255,255,.92);color:var(--color-primary);border:1px solid rgba(26,35,126,0.15);display:inline-block;max-width:calc(100% - 5.5rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><i class="bi bi-geo-alt-fill"></i> ${esc(location)}</a>` : '')
+          + `<div id=\"${carId}\" class=\"carousel slide\" data-bs-ride=\"false\" data-bs-interval=\"false\" data-bs-touch=\"true\" data-bs-wrap=\"true\">`
+          + indicators
+          + `<div class=\"carousel-inner\">`
+          + imgs.map((u,i)=>`<div class=\"carousel-item ${i===0?'active':''}\"><img src=\"${normalize(u)}\" alt=\"${esc(title)}\" loading=\"lazy\"></div>`).join('')
+          + `</div>`
+          + (imgs.length>1?`
+              <button class=\"carousel-control-prev\" type=\"button\" data-bs-target=\"#${carId}\" data-bs-slide=\"prev\">`
+              + `<span class=\"carousel-control-prev-icon\" aria-hidden=\"true\"></span><span class=\"visually-hidden\">Anterior</span>`
+              + `</button>`
+              + `<button class=\"carousel-control-next\" type=\"button\" data-bs-target=\"#${carId}\" data-bs-slide=\"next\">`
+              + `<span class=\"carousel-control-next-icon\" aria-hidden=\"true\"></span><span class=\"visually-hidden\">Siguiente</span>`
+              + `</button>`:'')
+          + `</div>`
+          + `</div>`;
       }
       function card(p){
-        const title = p.title || '';
-        const link = (p.slug ? `/propiedades/${p.slug}` : (p.link || '#'));
-        const img = p.featured_image_url || '';
-        const price = p.price || p.precio || '';
-        const location = p.location || p.ubicacion || '';
-        const waNum = window.RUAL_WA || '523313089360';
-        const rec = Number(p.recamaras || 0);
-        const ban = Number(p.banos || 0);
-        const est = Number(p.estacionamientos || 0);
-        const mc = p.metros_construccion || '';
-        const mt = p.metros_terreno || '';
-        const mapsUrl = location ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}` : '';
-        const picsRaw = Array.isArray(p.gallery) && p.gallery.length ? p.gallery.filter(Boolean) : (img ? [img] : []);
-        const pics = picsRaw.map(normalizeWpUrl);
-        const carId = `cardCarousel-${p.id || Math.random().toString(36).slice(2)}`;
-        const imageCarousel = pics.length ? `
-          <div id=\"${carId}\" class=\"carousel slide\" data-bs-ride=\"false\" data-bs-touch=\"true\" data-bs-interval=\"false\">
-            <div class=\"carousel-inner border border-primary\" style=\"height: 320px; overflow:hidden;\">
-              ${pics.map((u,i)=>`<div class=\"carousel-item ${i===0?'active':''}\"><a href=\"${link}\"><img src=\"${u}\" alt=\"${title}\" loading=\"lazy\" style=\"width: 100%; height: 380px; object-fit: cover;\"></a></div>`).join('')}
-            </div>
-            ${pics.length>1 ? `
-              <button class=\"carousel-control-prev\" type=\"button\" data-bs-target=\"#${carId}\" data-bs-slide=\"prev\"> 
-                <span class=\"carousel-control-prev-icon\" aria-hidden=\"true\"></span>
-                <span class=\"visually-hidden\">Anterior</span>
-              </button>
-              <button class=\"carousel-control-next\" type=\"button\" data-bs-target=\"#${carId}\" data-bs-slide=\"next\"> 
-                <span class=\"carousel-control-next-icon\" aria-hidden=\"true\"></span>
-                <span class=\"visually-hidden\">Siguiente</span>
-              </button>` : ''}
-          </div>` : '';
-        const specsTop = [
-          rec > 0 ? `<span><i class="bi bi-house me-1"></i>${rec} rec</span>` : '',
-          ban > 0 ? `<span><i class="bi bi-droplet me-1"></i>${ban} baños</span>` : '',
-          est > 0 ? `<span><i class="bi bi-car-front me-1"></i>${est} estac.</span>` : ''
-        ].filter(Boolean).join(' · ');
-        const specsBottom = [
-          mc ? `<span><i class="bi bi-bricks me-1"></i>${mc} m² const.</span>` : '',
-          mt ? `<span><i class="bi bi-bounding-box me-1"></i>${mt} m² terr.</span>` : ''
-        ].filter(Boolean).join(' · ');
-        return `
-          <div class="col-md-4">
-            <div class="card text-center border-warning card-bg-light h-100" style="max-width: 600px; width: 100%;">
-              ${imageCarousel}
-              <div class="card-body p-3 d-flex flex-column">
-                <h3 class="fw-bold text-azul-rey fs-4"><a href="${link}" class="text-azul-rey text-decoration-none">${title}</a></h3>
-                ${price ? `<p class="text-warning fw-semibold fs-4"><i class="bi bi-currency-dollar me-1"></i>${formatPrice(price)}</p>` : ''}
-                ${location ? `<p class="text-secondary mb-1"><a href="${mapsUrl}" target="_blank" rel="noopener" class="text-secondary text-decoration-underline">${location}</a></p>` : ''}
-                ${specsTop ? `<p class="text-secondary small mb-1">${specsTop}</p>` : ''}
-                ${specsBottom ? `<p class="text-secondary small mb-2">${specsBottom}</p>` : ''}
-                <div class="mt-2 d-flex gap-2 justify-content-center">
-                  <a href="https://wa.me/${waNum}" target="_blank" rel="noopener" class="btn btn-warning text-primary fw-bold">WhatsApp</a>
-                  <a href="${link}" class="btn btn-outline-azul-rey">Ver detalle</a>
-                </div>
-              </div>
-            </div>
-          </div>`;
+        const title=p.title||''; const link=p.slug?`/wp/propiedades/${p.slug}`:(p.link||'#');
+        const price=p.price||p.precio||''; const location=p.location||p.ubicacion||'';
+        const rec=Number(p.recamaras||0), ban=Number(p.banos||0), est=Number(p.estacionamientos||0);
+        const mc=p.metros_construccion||'', mt=p.metros_terreno||'';
+        const imgs=[]; if(p.featured_image_url) imgs.push(p.featured_image_url); if(Array.isArray(p.gallery)) p.gallery.forEach(u=>{ if(u && !imgs.includes(u)) imgs.push(u); });
+        const specsTop=[rec?`${rec} rec`:'' , ban?`${ban} baños`:'' , est?`${est} estac.`:''].filter(Boolean).join(' · ');
+        const specsBottom=[mc?`${mc} m² const.`:'' , mt?`${mt} m² terr.`:''].filter(Boolean).join(' · ');
+        const status=(p.status||p.estatus||'').toString().toLowerCase();
+        let opLabel='';
+        if(status==='venta') opLabel='<span class="badge-op">Venta</span>';
+        else if(status==='renta') opLabel='<span class="badge-op renta">Renta</span>';
+        const isDestacada=isFeatured(p.featured);
+        return `<div class="col-12 col-sm-6 col-lg-4 d-flex"><div class="property-card-floating w-100">${buildCarousel(imgs,title,location,p.id,opLabel)}<div class="body">${isDestacada?'<span class="badge-featured">Destacada</span>':''}<h3><a href="${link}" class="text-decoration-none">${esc(title)}</a></h3>${price?`<div class="price"><i class="bi bi-currency-dollar"></i>${fmtPrice(price)}</div>`:''}${specsTop?`<div class="meta">${esc(specsTop)}</div>`:''}${specsBottom?`<div class="specs">${esc(specsBottom)}</div>`:''}<div class="actions"><a href="${link}" class="btn btn-outline-azul-rey btn-sm">Ver detalle</a><a href="https://wa.me/523333888019" target="_blank" rel="noopener" class="btn btn-accent btn-sm"><i class="bi bi-whatsapp"></i></a></div></div></div></div>`;
       }
-      function isFeaturedFlag(v){
-        if (typeof v === 'boolean') return v;
-        if (typeof v === 'number') return v === 1;
-        if (typeof v === 'string') return v === '1' || v.toLowerCase() === 'true' || v === 'on';
-        return false;
+      function initCarousels(root){
+        const tryInit = () => {
+          if(!window.bootstrap || !window.bootstrap.Carousel){ setTimeout(tryInit,50); return; }
+          (root||document).querySelectorAll('.carousel').forEach(el=>{
+            try { window.bootstrap.Carousel.getOrCreateInstance(el,{ interval:false, ride:false, touch:true, wrap:true }); } catch(e){}
+          });
+        };
+        tryInit();
       }
-      async function loadFeatured(){
-        try{
-          const res = await fetch(API);
+      async function fetchWithTimeout(url, options = {}, timeout = 7000) {
+        return Promise.race([
+          fetch(url, options),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), timeout))
+        ]);
+      }
+      async function load(retries = 2) {
+        try {
+          grid.innerHTML = '<div class="col-12 text-center py-5 text-secondary small">Cargando propiedades destacadas…</div>';
+          
+          // Llamar al API
+          const res = await fetchWithTimeout(API, {}, 7000);
+          if (!res.ok) throw new Error('API error: ' + res.status);
+          
           const data = await res.json();
-          const items = Array.isArray(data) ? data : (data.items || []);
-          let featuredItems = items.filter(it => isFeaturedFlag(it.featured ?? it.destacada ?? it.featured_flag));
-          if(!featuredItems.length){ featuredItems = items; }
-          if(!featuredItems.length){ inner.innerHTML = '<div class="p-4 text-center text-muted">No hay propiedades destacadas.</div>'; return; }
-          const groups = chunk(featuredItems, 3);
-          inner.innerHTML = groups.map((g,i)=>`
-            <div class="carousel-item ${i===0 ? 'active' : ''}">
-              <div class="row g-3 justify-content-center">${g.map(card).join('')}</div>
-            </div>`).join('');
-          if(indicatorsEl){
-            indicatorsEl.innerHTML = groups.map((_,i)=>`<button type=\"button\" data-bs-target=\"#carouselDestacadas\" data-bs-slide-to=\"${i}\" class=\"${i===0?'active':''}\" ${i===0?'aria-current=\"true\"':''} aria-label=\"Slide ${i+1}\"></button>`).join('');
+          
+          // Extraer items (puede venir como array directo o en data.items)
+          let items = Array.isArray(data) ? data : (data.items || []);
+          
+          // Filtrar solo las que tengan featured=true
+          const featured = items.filter(p => p.featured === true);
+          
+          console.log('📊 DEBUG Destacadas:');
+          console.log('  Total propiedades recibidas:', items.length);
+          console.log('  Propiedades con featured=true:', featured.length);
+          if (featured.length > 0) {
+            console.log('  Destacadas encontradas:');
+            featured.forEach(p => console.log(`    - ${p.title} (ID: ${p.id})`));
           }
-          if(window.bootstrap && carEl){
-            try { new bootstrap.Carousel(carEl, { interval: false, ride: false, touch: true, wrap: true }); } catch(e) {}
+          
+          // Limitar a máximo 3 propiedades destacadas
+          const toShow = featured.slice(0, 3);
+          
+          if (toShow.length === 0) {
+            grid.innerHTML = '<div class="col-12 text-center py-5 text-secondary small">No hay propiedades destacadas por ahora.<br><a href="https://inmobiliariarual.com/propiedades/" class="btn btn-outline-azul-rey btn-sm mt-3">Ver todas las propiedades</a></div>';
+            return;
           }
-        }catch(err){
-          console.error('Error cargando destacadas', err);
+          
+          // Renderizar las propiedades destacadas
+          grid.innerHTML = toShow.map(card).join('');
+          initCarousels(grid);
+          
+        } catch (e) {
+          if (retries > 0) {
+            console.log(`⚠️ Error, reintentando... (${retries} intentos restantes)`);
+            setTimeout(() => load(retries - 1), 1200);
+          } else {
+            grid.innerHTML = `<div class="col-12 text-center py-5 text-danger small">
+              Error al cargar propiedades destacadas.<br>
+              <button class="btn btn-outline-azul-rey btn-sm mt-2" onclick="location.reload()">Reintentar</button>
+            </div>`;
+            console.error('❌ Error final cargando propiedades:', e);
+          }
         }
       }
-      if(document.readyState === 'loading'){
-        document.addEventListener('DOMContentLoaded', loadFeatured);
-      } else {
-        loadFeatured();
-      }
-     })();
+      if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', load);} else { load(); }
+    })();
   </script>
-  <!-- Botón de WhatsApp flotante -->
-  <a href="https://wa.me/523313089360" class="btn btn-warning text-primary fw-bold position-fixed rounded-circle" style="bottom: 20px; right: 20px; z-index: 1000; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 24px;" target="_blank" rel="noopener">
-    <!-- SVG de WhatsApp inline para mayor fiabilidad -->
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bi bi-whatsapp" style="width: 24px; height: 24px;">
-      <path d="M19.428 15.342a10.001 10.001 0 1 0-4.243 4.243l-.708-.708a8 8 0 1 1 3.536-3.536l.708.708z"/>
-      <path d="M15.362 17.036a4.978 4.978 0 0 0 1.636-.272l2.121 2.121a7.963 7.963 0 0 1-3.536 3.536l-2.121-2.121a4.978 4.978 0 0 0 1.636-.272z"/>
-    </svg>
-  </a>
 </body>
 </html>

@@ -165,7 +165,7 @@ Resumen de lo que ya funciona (local)
   - Normalización de `status` a minúsculas (venta/renta). Galería resuelta desde ACF Gallery, Galería de Gutenberg o adjuntos.
 - Frontend (VS Code):
   - `index.html`: carrusel “Propiedades Destacadas” que consume `/rual/v1/propiedades?featured=1&per_page=9&page=1`. Muestra título, precio, ubicación, descripción y botón de WhatsApp.
-  - `renta.html` y `venta.html`: grids dinámicos que consumen `/rual/v1/propiedades?status=renta|venta` con búsqueda y paginación. Muestran título, precio, ubicación, descripción y WhatsApp.
+  - `propiedades.html`: grid unificado (venta y renta) que consume `/rual/v1/propiedades` con filtros (status opcional), búsqueda y paginación. Muestra título, precio, ubicación, descripción y WhatsApp.
   - Estilos Bootstrap 5, branding “azul rey”, botón flotante de WhatsApp.
 
 Validado
@@ -174,8 +174,9 @@ Validado
 
 URLs de prueba (local)
 - Destacadas: `http://localhost:8881/wp-json/rual/v1/propiedades?featured=1&per_page=9&page=1`
-- Renta: `http://localhost:8881/wp-json/rual/v1/propiedades?status=renta&per_page=9&page=1`
-- Venta: `http://localhost:8881/wp-json/rual/v1/propiedades?status=venta&per_page=9&page=1`
+- Propiedades (todas): `http://localhost:8881/wp-json/rual/v1/propiedades?per_page=9&page=1`
+- Propiedades (venta): `http://localhost:8881/wp-json/rual/v1/propiedades?status=venta&per_page=9&page=1`
+- Propiedades (renta): `http://localhost:8881/wp-json/rual/v1/propiedades?status=renta&per_page=9&page=1`
 
 Campos ACF en uso (nombres exactos)
 - `precio` (texto)

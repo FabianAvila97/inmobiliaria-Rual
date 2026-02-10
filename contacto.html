@@ -1,92 +1,273 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <style>
-    .text-azul-rey {
-      color: #1a237e !important;
-    }
-    .bg-azul-rey {
-      background-color: #1a237e !important;
-    }
-    .border-azul-rey {
-      border-color: #1a237e !important;
-    }
-    .btn-outline-azul-rey {
-      color: #1a237e;
-      border-color: #1a237e;
-    }
-    .btn-outline-azul-rey:hover, .btn-outline-azul-rey:focus {
-      background-color: #1a237e;
-      color: #fff;
-    }
-    /* Fondo ligero y logo responsivo (consistencia con index) */
-    .card-bg-light { background-color: #EBFCFF !important; }
-    .logo { height: auto; max-height: 80px; width: auto; }
-    @media (min-width: 768px) { .logo { max-height: 250px; } }
-    body.bg-gray-50 { background-color: #DDE7EB !important; }
-  </style>
+  <!-- Ajustes globales faltantes -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contacto | Rual Inmobiliaria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-gray-50">
-  <header class="p-4 d-flex flex-column flex-md-row align-items-start align-md-center justify-content-between bg-white shadow">
-    <a href="index.html" class="d-flex align-items-center gap-3 text-decoration-none">
-      <img src="./assets/Rual.png" alt="Logo Rual" class="logo">
-      <span class="fw-bold text-azul-rey fs-2">Rual Inmobiliaria</span>
-    </a>
-    <nav class="d-flex gap-2 justify-content-center mt-3 mt-md-0">
-      <a href="renta.html" class="btn btn-outline-azul-rey fw-semibold">Renta</a>
-      <a href="venta.html" class="btn btn-outline-azul-rey fw-semibold">Venta</a>
-    </nav>
-  </header>
-  <main class="p-4">
-    <h1 class="fs-2 fw-bold mb-4 text-azul-rey">Contacto</h1>
-    <form class="mx-auto card-bg-light p-4 rounded shadow" style="max-width: 400px;" id="contactForm">
-      <div class="mb-3">
-        <input type="text" placeholder="Nombre" class="form-control" name="nombre" required>
-      </div>
-      <div class="mb-3">
-        <input type="email" placeholder="Correo" class="form-control" name="correo" required pattern="^[^@\s]+@[^@\s]+\.[^@\s]+$">
-      </div>
-      <div class="mb-3">
-        <input type="tel" placeholder="Teléfono" class="form-control" name="telefono" required pattern="[0-9]{10,}">
-      </div>
-      <div class="mb-3">
-        <textarea placeholder="Mensaje" class="form-control" name="mensaje" required></textarea>
-      </div>
-      <button type="submit" class="btn btn-primary fw-bold w-100">Enviar</button>
-      <p id="formMsg" class="mt-2 text-success d-none">¡Mensaje enviado!</p>
-    </form>
-    <div class="mt-5 text-center">
-      <p class="text-azul-rey fw-bold">Teléfono: <a href="tel:3313089360" class="text-decoration-underline">331 308 9360</a></p>
-      <p class="text-warning fw-bold">WhatsApp: <a href="https://wa.me/523313089360" class="text-decoration-underline">331 308 9360</a></p>
-      <p class="text-azul-rey fw-bold">Correo: <a href="mailto:rualinmobiliaria@gmail.com" class="text-decoration-underline">rualinmobiliaria@gmail.com</a></p>
-    </div>
-    <div class="mt-5">
-      <h2 class="fs-5 fw-semibold mb-2 text-azul-rey">Ubicación</h2>
-      <iframe src="https://www.google.com/maps?q=Zapopan,+Jalisco,+Mexico&output=embed" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-    </div>
-  </main>
-  <footer class="p-4 text-center text-azul-rey bg-warning mt-5">© 2025 Rual Inmobiliaria</footer>
-  <!-- Botón flotante WhatsApp -->
-  <a href="https://wa.me/523313089360" class="position-fixed bottom-0 end-0 m-4 btn btn-success rounded-circle shadow-lg d-flex align-items-center justify-content-center" style="width:64px; height:64px; z-index:1050;" target="_blank" aria-label="WhatsApp">
-    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" width="32" height="32"><path d="M12 2C6.477 2 2 6.477 2 12c0 1.624.393 3.204 1.14 4.627L2 22l5.486-1.127A9.956 9.956 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-1.563 0-3.09-.38-4.44-1.1l-.317-.17-3.253.668.668-3.17-.206-.326A7.963 7.963 0 0 1 4 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8zm4.13-5.47c-.225-.113-1.33-.657-1.535-.732-.205-.075-.354-.112-.504.112-.15.225-.577.732-.707.882-.13.15-.262.169-.487.056-.225-.112-.949-.349-1.808-1.112-.669-.597-1.12-1.335-1.252-1.56-.131-.225-.014-.346.099-.459.101-.1.225-.262.338-.393.113-.131.15-.225.225-.375.075-.15.037-.281-.019-.393-.056-.112-.504-1.217-.691-1.668-.182-.438-.367-.378-.504-.385-.131-.007-.281-.009-.432-.009-.15 0-.393.056-.6.262-.206.206-.79.773-.79 1.885s.809 2.188.922 2.339c.113.15 1.595 2.438 3.872 3.32.542.234.964.374 1.294.479.544.174 1.04.15 1.431.091.437-.065 1.33-.543 1.518-1.068.188-.525.188-.974.131-1.068-.056-.094-.206-.15-.431-.262z"/></svg>
-  </a>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+  :root{--color-primary:#1a237e;--color-accent:#ffc107;--color-bg:#ffffff;--color-soft:#f5f7fb;--shadow-sm:0 2px 4px rgba(0,0,0,.06);--shadow-md:0 6px 18px -4px rgba(15,23,42,.15);}body{font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--color-bg);color:#334155;}
+  .text-azul-rey{color:var(--color-primary)!important;} .btn-outline-azul-rey{color:var(--color-primary);border-color:var(--color-primary);} .btn-outline-azul-rey:hover{background:var(--color-primary);color:#fff;}
+  header.site-header .logo{height:48px;width:auto;}
+  header.site-header{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(255,255,255,.82);border-bottom:1px solid rgba(0,0,0,.06);} main{padding-top:6rem;}
+  .contact-card{background:var(--color-soft);border:1px solid rgba(0,0,0,.05);border-radius:20px;padding:1.5rem;box-shadow:var(--shadow-sm);}
+  .contact-card input,.contact-card textarea{font-size:.8rem;} .contact-card button{font-size:.8rem;font-weight:600;}
+  .advisor-photo{width:70px;height:70px;object-fit:cover;border-radius:50%;background:#e2e8f0;transition:all .4s cubic-bezier(0.4, 0, 0.2, 1);} 
+  @media(min-width:768px){.advisor-photo{width:90px;height:90px;}}
+  
+  /* Grid item wrapper - smooth expansion with cubic-bezier easing */
+  #asesoresGrid{display:grid;grid-template-columns:repeat(2, 1fr);gap:.75rem;}
+  @media(min-width:576px){#asesoresGrid{grid-template-columns:repeat(3, 1fr);}}
+  @media(min-width:992px){#asesoresGrid{grid-template-columns:repeat(4, 1fr);}}
+  #asesoresGrid > div{transition:all .5s cubic-bezier(0.4, 0, 0.2, 1);grid-column:span 1;}
+  #asesoresGrid > div.card-expanded{grid-column:1/-1;}
+  
+  .advisor-item{background:#fff;border:0;border-radius:18px;box-shadow:var(--shadow-sm);padding:1rem;display:flex;flex-direction:column;gap:.75rem;transition:all .4s cubic-bezier(0.4, 0, 0.2, 1);cursor:pointer;position:relative;}
+  .advisor-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--color-accent);transform:scaleY(0);transition:transform .4s cubic-bezier(0.4, 0, 0.2, 1);}
+  .advisor-item.expanded{box-shadow:var(--shadow-md);padding:1.25rem;}
+  .advisor-item.expanded::before{transform:scaleY(1);}
+  .advisor-item:hover{box-shadow:var(--shadow-md);transform:translateY(-4px);}
+  .advisor-item:hover::before{transform:scaleY(1);}
+  
+  /* Header section (photo + name) */
+  .advisor-header{display:flex;gap:.75rem;align-items:center;transition:all .4s cubic-bezier(0.4, 0, 0.2, 1);}
+  .advisor-item.expanded .advisor-header{align-items:flex-start;}
+  
+  .advisor-item h3{font-size:.85rem;margin:0 0 .25rem;font-weight:600;color:var(--color-primary);transition:color .3s ease;} 
+  .advisor-item:hover h3{color:var(--color-accent);}
+  .advisor-item .subtitle{font-size:.7rem;color:#64748b;margin:0;}
+  .advisor-item .click-hint{font-size:.65rem;color:var(--color-accent);font-weight:600;opacity:0;transition:opacity .3s ease;}
+  .advisor-item:hover .click-hint{opacity:1;}
+  .advisor-item.expanded .click-hint{opacity:0;height:0;overflow:hidden;}
+  
+  /* Photo expansion - slightly smaller */
+  .advisor-item.expanded .advisor-photo{width:95px;height:95px;}
+  @media(min-width:768px){.advisor-item.expanded .advisor-photo{width:110px;height:110px;}}
+  
+  /* Details section with smooth reveal */
+  .advisor-details{max-height:0;opacity:0;overflow:hidden;width:100%;transition:max-height .5s cubic-bezier(0.4, 0, 0.2, 1), opacity .4s ease .1s, margin-top .5s cubic-bezier(0.4, 0, 0.2, 1);}
+  .advisor-item.expanded .advisor-details{max-height:500px;opacity:1;margin-top:.75rem;}
+  .advisor-details-inner{background:var(--color-soft);border:1px solid rgba(0,0,0,.06);border-radius:14px;padding:1rem;}
+  .advisor-info-item{display:flex;align-items:center;gap:.75rem;padding:.7rem;border-radius:12px;background:#fff;margin-bottom:.6rem;transition:transform .3s ease;}
+  .advisor-info-item:hover{transform:translateX(4px);}
+  .advisor-info-item:last-child{margin-bottom:0;}
+  .advisor-info-icon{width:38px;height:38px;border-radius:50%;background:var(--color-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+  .advisor-info-label{font-size:.7rem;color:#64748b;margin:0 0 .15rem;}
+  .advisor-info-value{font-size:.85rem;color:var(--color-primary);font-weight:600;margin:0;word-break:break-all;}
+  .advisor-info-value a{color:inherit;text-decoration:none;transition:color .25s ease;}
+  .advisor-info-value a:hover{color:var(--color-accent);}
+  .advisor-inline-wa{background:var(--color-accent);color:#1a237e;border:0;padding:.7rem 1.15rem;border-radius:10px;font-weight:700;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.5rem;transition:all .3s ease;text-decoration:none;}
+  .advisor-inline-wa:hover{background:#ffca2c;transform:translateY(-2px);box-shadow:0 4px 12px rgba(255,193,7,.3);}
+  footer.site-footer{background:#ffffff;padding:3rem 0 2rem;border-top:1px solid rgba(0,0,0,.06);margin-top:4rem;} .footer-note{font-size:.7rem;color:#64748b;} .footer-brand{font-weight:600;font-size:1.05rem;color:var(--color-primary);} 
+  .btn-accent{background:var(--color-accent);color:#1a237e;font-weight:600;} .btn-accent:hover{background:#ffca2c;color:#1a237e;}
+  </style>
+  <title>Contacto | RuAl Inmobiliaria</title>
+  <meta name="description" content="Contáctanos para venta o renta de inmuebles en Jalisco. RuAl Inmobiliaria, atención personalizada y profesional.">
+  <link rel="canonical" href="https://inmobiliariarual.com/contacto/">
+  <link rel="icon" type="image/x-icon" href="/assets/Rual.ico">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Contacto | RuAl Inmobiliaria">
+  <meta property="og:description" content="Contáctanos para venta o renta de inmuebles en Jalisco. RuAl Inmobiliaria, atención personalizada y profesional.">
+  <meta property="og:image" content="https://inmobiliariarual.com/assets/Rual2.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://inmobiliariarual.com/contacto/">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contacto | RuAl Inmobiliaria">
+  <meta name="twitter:description" content="Contáctanos para venta o renta de inmuebles en Jalisco. RuAl Inmobiliaria, atención personalizada y profesional.">
+  <meta name="twitter:image" content="https://inmobiliariarual.com/assets/Rual2.png">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2Y79PW27R"></script>
   <script>
-    // Validación básica y mensaje de éxito
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      var nombre = this.nombre.value.trim();
-      var correo = this.correo.value.trim();
-      var telefono = this.telefono.value.trim();
-      var mensaje = this.mensaje.value.trim();
-      if(nombre && correo.match(/^[^@\s]+@[^@\s]+\.[^@\s]+$/) && telefono.match(/[0-9]{10,}/) && mensaje) {
-        document.getElementById('formMsg').classList.remove('d-none');
-        this.reset();
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Q2Y79PW27R');
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container px-4 px-md-5 py-3 d-flex align-items-center justify-content-between">
+      <a href="/" class="d-flex align-items-center gap-2 text-decoration-none">
+        <img src="/assets/Rual2.png" alt="RuAl Inmobiliaria" class="logo" height="48" width="160" loading="eager">
+        <span class="fw-semibold text-azul-rey d-none d-sm-inline" style="letter-spacing:-.5px;">RuAl Inmobiliaria</span>
+      </a>
+      <nav class="d-flex align-items-center gap-2">
+        <a href="https://inmobiliariarual.com/propiedades/" class="btn btn-outline-azul-rey btn-sm">Propiedades</a>
+        <a href="https://inmobiliariarual.com/contacto/" class="btn btn-outline-azul-rey btn-sm active" aria-current="page">Contacto</a>
+        <a href="https://wa.me/523333888019" class="btn btn-accent btn-sm" style="background:var(--color-accent);color:#1a237e;font-weight:600;" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="container px-4 px-md-5">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <h1 class="fw-semibold text-azul-rey mb-3" style="letter-spacing:-.5px;font-size:2rem;">Contáctanos</h1>
+          <p class="text-secondary" style="font-size:.85rem;max-width:420px;">Completa el formulario y un asesor te responderá pronto. También puedes llamarnos o escribir vía WhatsApp.</p>
+          <form class="contact-card" id="contactForm">
+            <div class="mb-2"><input type="text" placeholder="Nombre" class="form-control" name="nombre" required></div>
+            <div class="mb-2"><input type="email" placeholder="Correo" class="form-control" name="correo" required pattern="^[^@\s]+@[^@\s]+\.[^@\s]+$"></div>
+            <div class="mb-2"><input type="tel" placeholder="Teléfono" class="form-control" name="telefono" required pattern="[0-9]{10,}"></div>
+            <div class="mb-2"><textarea placeholder="Mensaje" class="form-control" rows="4" name="mensaje" required></textarea></div>
+            <button type="submit" class="btn btn-outline-azul-rey w-100">Enviar</button>
+            <p id="formMsg" class="mt-2 text-success d-none" style="font-size:.7rem;">¡Mensaje enviado!</p>
+          </form>
+          <div class="mt-4 small">
+            <p class="m-0" style="color:var(--color-accent);"><strong>WhatsApp:</strong> <a href="https://wa.me/523333888019" class="text-decoration-none">333 388 8019</a></p>
+            <p class="m-0 text-azul-rey"><strong>Correo:</strong> <a href="mailto:rualinmobiliariamx@gmail.com" class="text-decoration-none">rualinmobiliariamx@gmail.com</a></p>
+          </div>
+          <div class="mt-4">
+            <h2 class="fs-6 fw-semibold text-azul-rey mb-2" style="letter-spacing:-.3px;">Ubicación</h2>
+            <p class="small text-secondary mb-2">Calle Litoral 2574, Bosques de La Victoria, 44538 Guadalajara, Jal.</p>
+            <div class="ratio ratio-16x9" style="border:1px solid rgba(0,0,0,.06);border-radius:18px;overflow:hidden;">
+              <iframe src="https://www.google.com/maps?q=Calle+Litoral+2574,+Bosques+de+La+Victoria,+44538+Guadalajara,+Jal.&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="border:0;"></iframe>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7" id="asesores">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <h2 class="m-0 text-azul-rey fw-semibold" style="font-size:1.2rem;letter-spacing:-.3px;">Nuestros Asesores</h2>
+            <a href="https://wa.me/523333888019" class="btn btn-accent btn-sm" style="background:var(--color-accent);color:#1a237e;font-weight:600;" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-1"></i>WhatsApp</a>
+          </div>
+          <div id="asesoresGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container px-4 px-md-5">
+      <div class="row g-4 mb-4">
+        <div class="col-md-4"><div class="footer-brand mb-2">RuAl Inmobiliaria</div><p class="footer-note">Servicio profesional en venta y renta de inmuebles en Jalisco.</p></div>
+        <div class="col-md-4"><h6 class="text-azul-rey fw-semibold mb-3" style="font-size:.8rem;">Contacto</h6><ul class="list-unstyled m-0 footer-note">
+          <li><i class="bi bi-telephone me-1"></i> <a href="tel:3333888019" class="text-decoration-none text-secondary">+52 333 388 8019</a></li>
+          <li><i class="bi bi-envelope me-1"></i> <a href="mailto:rualinmobiliariamx@gmail.com" class="text-decoration-none text-secondary">rualinmobiliariamx@gmail.com</a></li></ul></div>
+        <div class="col-md-4"><h6 class="text-azul-rey fw-semibold mb-3" style="font-size:.8rem;">Accesos rápidos</h6><ul class="list-unstyled m-0 footer-note">
+          <li><a href="https://inmobiliariarual.com/propiedades/" class="text-decoration-none text-secondary">Propiedades</a></li>
+          <li><a href="https://inmobiliariarual.com/contacto/" class="text-decoration-none text-secondary">Contacto</a></li>
+          <li><a href="/index.html#destacadas" class="text-decoration-none text-secondary">Destacadas</a></li></ul></div>
+      </div>
+      <div class="pt-3 mt-3 d-flex flex-column flex-sm-row gap-2 justify-content-between align-items-center border-top" style="border-color:rgba(0,0,0,.08) !important;">
+        <span class="footer-note">© 2025 RuAl Inmobiliaria</span>
+        <span class="footer-note">Headless WP + Front estático</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/api-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();const f=this;const ok=f.nombre.value.trim()&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.correo.value)&&/[0-9]{10,}/.test(f.telefono.value)&&f.mensaje.value.trim();if(ok){document.getElementById('formMsg').classList.remove('d-none');f.reset();}});
+    
+    // Expandable advisor cards
+    (function(){
+      const grid=document.getElementById('asesoresGrid'); if(!grid) return; const API_BASE=(window.RUAL_API_BASE||'').replace(/\/$/,'');
+      function normalize(u){if(!u) return u;try{const url=new URL(u); if(/^(localhost|127\.0\.0\.1)$/i.test(url.hostname)){url.hostname=window.location.hostname; if(WP_PORT) url.port=WP_PORT;} return url.toString();}catch(e){return u;}}
+      function buildWhatsapp(raw){let num=String(raw||'').replace(/[^0-9]/g,''); if(!num) return ''; if(!/^\d{11,15}$/.test(num)){ if(num.length===10) num='52'+num; } return `https://wa.me/${num}`; }
+      function formatPhone(raw){let num=String(raw||'').replace(/[^0-9]/g,''); if(!num) return ''; if(num.length===10) return num.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3'); if(num.length===12 && num.startsWith('52')) return '+52 '+num.slice(2).replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3'); return num;}
+      
+      function cardTemplate(advisor){
+        const name=advisor.name; const photo=advisor.photo; const phone=advisor.phone; const phoneFmt=advisor.phoneFormatted; const wa=advisor.whatsapp; const email=advisor.email;
+        const phoneBlock = phone && phoneFmt ? `
+          <div class="advisor-info-item">
+            <div class="advisor-info-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div class="flex-grow-1">
+              <p class="advisor-info-label">Celular</p>
+              <p class="advisor-info-value"><a href="tel:${phone}">${phoneFmt}</a></p>
+            </div>
+          </div>` : '';
+        const emailBlock = email ? `
+          <div class="advisor-info-item">
+            <div class="advisor-info-icon"><i class="bi bi-envelope-fill"></i></div>
+            <div class="flex-grow-1">
+              <p class="advisor-info-label">Correo electrónico</p>
+              <p class="advisor-info-value"><a href="mailto:${email}">${email}</a></p>
+            </div>
+          </div>` : '';
+        const waBtn = wa ? `<a href="${wa}" target="_blank" rel="noopener" class="advisor-inline-wa"><i class="bi bi-whatsapp" style="font-size:1.2rem;"></i><span>Contactar por WhatsApp</span></a>` : '';
+
+        return `<div>
+          <div class="advisor-item" data-expanded="false">
+            <div class="advisor-header">
+              <img src="${photo}" alt="${name}" class="advisor-photo" loading="lazy">
+              <div class="flex-grow-1">
+                <h3>${name}</h3>
+                <p class="subtitle">Asesor inmobiliario</p>
+                <p class="click-hint">Ver detalles →</p>
+              </div>
+            </div>
+            <div class="advisor-details">
+              <div class="advisor-details-inner">
+                ${phoneBlock}
+                ${emailBlock}
+                ${waBtn}
+              </div>
+            </div>
+          </div>
+        </div>`;
       }
-    });
+
+      function attachExpandHandlers() {
+        grid.querySelectorAll('.advisor-item').forEach(card => {
+          card.addEventListener('click', (e) => {
+            // Don't collapse if clicking on links
+            if(e.target.tagName === 'A' || e.target.closest('a')) return;
+            
+            const wrapper = card.parentElement;
+            const expanded = card.classList.contains('expanded');
+            
+            // collapse any other expanded card
+            grid.querySelectorAll('.advisor-item.expanded').forEach(c => { 
+              if(c !== card){ 
+                c.classList.remove('expanded'); 
+                c.dataset.expanded='false';
+                const w = c.parentElement;
+                if(w) w.classList.remove('card-expanded');
+              }
+            });
+            
+            if(expanded){
+              card.classList.remove('expanded');
+              card.dataset.expanded='false';
+              if(wrapper) wrapper.classList.remove('card-expanded');
+            } else {
+              card.classList.add('expanded');
+              card.dataset.expanded='true';
+              if(wrapper) wrapper.classList.add('card-expanded');
+            }
+          });
+        });
+      }
+
+      async function load(){
+        grid.innerHTML='<div style="grid-column:1/-1;" class="text-center small text-secondary py-4">Cargando asesores…</div>';
+        try{
+          const res=await fetch(`${API_BASE}/wp-json/wp/v2/asesor?per_page=100&_embed=1&orderby=title&order=asc`);
+          const data=await res.json();
+          if(!Array.isArray(data)||!data.length){
+            grid.innerHTML='<div style="grid-column:1/-1;" class="text-center small text-secondary py-4">Pronto conocerás a nuestros asesores.</div>';
+            return;
+          }
+          const items = data.map(it=>{
+            const name=(it.title&&it.title.rendered)||'Asesor';
+            let photo=''; const emb=it._embedded||{}; const media=Array.isArray(emb['wp:featuredmedia'])?emb['wp:featuredmedia'][0]:null;
+            if(media&&media.media_details&&media.media_details.sizes){const s=media.media_details.sizes; photo=(s.medium&&s.medium.source_url)||(s.thumbnail&&s.thumbnail.source_url)||media.source_url||'';} else if(media&&media.source_url){photo=media.source_url;} photo=normalize(photo);
+            let waRaw=(it.meta&&(it.meta.whatsapp||it.meta.wa||it.meta.telefono))||''; if(!waRaw && it.acf && it.acf.whatsapp) waRaw=it.acf.whatsapp; const wa=buildWhatsapp(waRaw); const phoneFormatted=formatPhone(waRaw);
+            let email=(it.meta&&it.meta.email)||''; if(!email && it.acf && it.acf.email) email=it.acf.email;
+            const advisor={name,photo,phone:waRaw,phoneFormatted,whatsapp:wa,email};
+            return cardTemplate(advisor);
+          }).join('');
+          grid.innerHTML=items;
+          attachExpandHandlers();
+        }catch(e){
+          console.error(e);
+          grid.innerHTML='<div style="grid-column:1/-1;" class="text-center small text-danger py-4">Error cargando asesores.</div>';
+        }
+      }
+      if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',load);} else { load(); }
+    })();
   </script>
 </body>
 </html>
