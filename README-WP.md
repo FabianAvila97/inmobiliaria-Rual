@@ -1,31 +1,165 @@
-Rual Inmobiliaria — Instrucciones rápidas para integrar con WordPress
+Rual Inmobiliaria —
 
-Resumen
-Esta guía describe qué archivos generé en el repo y los pasos prácticos para conectar tu frontend con WordPress como backend (CPT "propiedad"). Está pensada para copiar/pegar en el admin o en los archivos del tema hijo.
+Este es un proyecto de una pagina web para una inmobiliaria en Mexico enfocada en propieades en la Zona Metropolitana de Gudalajara
 
-Archivos agregados al repo
-- wp-snippets/register-propiedad.php  — registra el CPT `propiedad` y expone `gallery`, `featured_image_url` y campos personalizados a la REST API.
-- wp-snippets/single-propiedad.php   — plantilla de ejemplo para un theme hijo (renderiza galería, precio, descripción y JSON-LD).
-- propiedades/property-casa2.html    — plantilla HTML de detalle de propiedad (estática) para pruebas locales.
-- WORDPRESS_SETUP.md                 — guía paso a paso (estatus actualizado) — archivo principal de referencia.
+RuAl es una empresa pequeña-mediana con al rededor de 8 años de experiencia en el ramo inmobiliario.
 
-Qué debes hacer en WordPress (pasos inmediatos)
-1. Crear un tema hijo: si no lo tienes, crea uno para no modificar el tema padre.
-2. Copiar snippets:
-   - Copia `wp-snippets/register-propiedad.php` dentro de `functions.php` del tema hijo, o `require_once` desde él.
-   - Copia `wp-snippets/single-propiedad.php` al directorio del tema hijo como `single-propiedad.php`.
-3. Instalar plugins recomendados desde el admin: Advanced Custom Fields (ACF), ACF to REST API (opcional), Yoast/Rank Math, Smush/ShortPixel, UpdraftPlus.
-4. Crear grupo de campos ACF asignado al post type `propiedad` (campos: price, location, specs, gallery, status, contact_whatsapp).
-5. Crear una propiedad de prueba en WP y verificar:
-   - URL pública: https://tu-dominio/propiedades/{slug}
-   - REST: https://tu-dominio/wp-json/wp/v2/propiedad (debería incluir `gallery` y `featured_image_url`)
+Este proyecto fue creado CASI en su totalidad con ayuda de la inteligencia artificial.
 
-Notas rápidas para desarrollo local
-- Si pruebas localmente con un frontend separado (ej. `index.html`) usa ngrok o expón el WP de prueba para que el frontend pueda consultar la REST API.
-- Para SSG + deploy automático (Netlify/Vercel) configura un webhook en WordPress (plugin Webhooks o mediante código) que dispare un rebuild cuando publiques/actualices propiedades.
+Diseño tecnico:
 
-Si quieres que implemente los pasos en WP por ti
-Puedo generar instrucciones exactas para copiar/pegar, o crear el tema hijo de ejemplo (archivos listos), o preparar el webhook + script de despliegue para Netlify/Vercel.
+ Diseño Técnico del Proyecto - Inmobiliaria RuAl
+Basándome en los archivos revisados, aquí está el diseño técnico completo:
 
-Contacto
-Si quieres que haga la instalación/puesta en marcha (creación de CPT en WP, plantillas, ACF fields y pruebas), dime acceso FTP/hosting o acceso al admin de WordPress (recomendado: crear usuario de administrador temporal) y procedo con los pasos.
+🏗️ ARQUITECTURA GENERAL
+Headless CMS con WordPress como backend y frontend estático moderno:
+
+┌─────────────────┐      REST API       ┌──────────────────┐
+│   Frontend      │ ◄──────────────────► │    WordPress     │
+│   Estático      │     JSON/HTTP       │    Backend       │
+│  (HTML puro)    │                     │   (Hostinger)    │
+└─────────────────┘                     └──────────────────┘
+
+ FRONTEND (Estático)
+Tecnologías:
+HTML5 puro (sin frameworks JS como React/Vue)
+CSS3 moderno con variables CSS y diseño responsivo
+Bootstrap 5.3.2 (grid system + componentes UI)
+Bootstrap Icons 1.11.3 (iconografía)
+Vanilla JavaScript (ES6+) para lógica e interactividad
+Google Fonts - Inter (tipografía moderna)
+Páginas principales:
+index.html - Home con propiedades destacadas
+propiedades.html - Catálogo completo con filtros
+contacto.html - Formulario + grid de asesores
+Características del Frontend:
+✅ Estático y rápido - sin servidor Node/PHP
+✅ SEO optimizado - meta tags Open Graph, Twitter Cards
+✅ Google Analytics integrado (G-Q2Y79PW27R)
+✅ Responsivo - mobile-first con breakpoints Bootstrap
+✅ Carruseles de imágenes con swipe en móvil (Bootstrap Carousel)
+✅ Lazy loading de mapas (Leaflet + OpenStreetMap)
+✅ Fetch API para consumir WordPress REST API
+✅ Sistema de paginación client-side
+✅ Filtros avanzados (precio, tipo, recámaras, baños)
+
+BACKEND (WordPress)
+Stack:
+WordPress 6.x (CMS headless)
+PHP 7.4+ (lenguaje servidor)
+MySQL (base de datos)
+Hostinger (hosting compartido)
+Tema hijo personalizado (rual-hijo)
+Custom Post Types (CPTs):
+propiedad - Inmuebles (casas, departamentos, terrenos)
+asesor - Agentes inmobiliarios
+REST API Personalizada:
+Endpoint principal:
+
+GET /wp-json/rual/v1/propiedades
+Parámetros soportados:
+
+status (venta/renta)
+featured (destacadas)
+per_page (12 por defecto, max 100)
+page (paginación)
+search (búsqueda texto)
+min_price / max_price
+recamaras (# habitaciones)
+banos (# baños)
+tipo (casa/departamento/terreno)
+
+Endpoint asesores:
+GET /wp-json/wp/v2/asesor
+
+Custom Fields (Meta):
+Para Propiedades:
+
+price / precio - Precio
+location / ubicacion - Ubicación
+status - venta/renta
+featured - destacada (bool)
+recamaras - # habitaciones
+banos / baños - # baños
+estacionamiento
+terreno - m² terreno
+construccion - m² construcción
+tipo - casa/departamento/terreno
+specs - especificaciones JSON
+gallery / gallery_urls - galería de imágenes
+lat / lng - coordenadas mapa
+orden / order - orden de aparición
+ficha_tecnica - PDF ficha técnica
+Para Asesores:
+
+whatsapp - número contacto
+email - correo electrónico
+phone - teléfono
+Archivos PHP clave:
+Archivo	Función
+functions.php	Configuración tema, enqueue scripts/styles
+register-propiedad.php	Registro CPT propiedades + REST API
+register-asesor.php	Registro CPT asesores + REST API
+single-propiedad.php	Template detalle propiedad (estilo Airbnb)
+archive-propiedad.php	Listado propiedades
+admin-asesor-meta.php	Meta box admin para WhatsApp asesor
+admin-ficha-tecnica-meta.php	Meta box admin para PDF ficha técnica
+Características Backend:
+✅ REST API habilitada (show_in_rest => true)
+✅ Custom endpoints con filtros avanzados
+✅ Normalización de datos (URLs, imágenes)
+✅ Fallback multilenguaje (claves ES/EN)
+✅ Meta queries optimizadas para filtrado
+✅ Ordenamiento personalizado por campo orden
+✅ Sanitización de datos (WhatsApp, email, precios)
+✅ Soporte ACF (Advanced Custom Fields) con fallback a meta nativa
+
+ MAPAS
+Leaflet.js (librería de mapas open source)
+OpenStreetMap (tiles de mapas)
+Lazy loading con IntersectionObserver
+Marcadores personalizados por propiedad
+Popups con info de inmueble
+
+ RESPONSIVE DESIGN
+Breakpoints Bootstrap:
+
+xs < 576px (móvil)
+sm ≥ 576px
+md ≥ 768px (tablet)
+lg ≥ 992px (desktop)
+xl ≥ 1200px
+Carruseles:
+
+Móvil: solo indicadores (puntos), swipe táctil
+Desktop: flechas centradas + hover
+
+🎨 SISTEMA DE DISEÑO
+:root {
+  --color-primary: #1a237e;  /* Azul rey */
+  --color-accent: #ffc107;   /* Amarillo */
+  --color-bg: #ffffff;       /* Fondo */
+  --color-soft: #f5f7fb;     /* Gris suave */
+  --shadow-sm: 0 2px 4px rgba(0,0,0,.06);
+  --shadow-md: 0 6px 18px -4px rgba(15,23,42,.15);
+}
+
+ SEGURIDAD & SEO
+✅ HTTPS forzado
+✅ Sanitización entrada datos (PHP)
+✅ Permission callbacks en REST API
+✅ Canonical URLs
+✅ Meta descriptions
+✅ Structured data (Open Graph)
+✅ Favicon optimizado
+📊 ANALÍTICAS
+Google Analytics 4 (G-Q2Y79PW27R)
+Google Tag Manager integrado
+
+✨ VENTAJAS DE ESTA ARQUITECTURA
+✅ Velocidad - frontend estático ultra-rápido
+✅ SEO - HTML renderizado, no SPA
+✅ Escalabilidad - frontend en CDN, backend en Hostinger
+✅ Flexibilidad - WordPress solo como CMS/API
+✅ Costos - sin infraestructura Node.js/hosting caro
+✅ Mantenimiento - editores usan WordPress UI familiar
