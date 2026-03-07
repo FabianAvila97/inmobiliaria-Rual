@@ -102,11 +102,12 @@ add_action('rest_api_init', function(){
     // Nuevos campos
     'tipo' => array('tipo','type'),
     'recamaras' => array('recamaras'),
-    'banos' => array('baños','banos'),
+    'banos' => array('banos','baños'),
     'estacionamientos' => array('estacionamientos'),
-    'metros_construccion' => array('metros-construccion','metros_construccion'),
-    'metros_terreno' => array('metros-terreno','metros_terreno'),
+    'metros_construccion' => array('metros_construccion','metros-construccion'),
+    'metros_terreno' => array('metros_terreno','metros-terreno'),
     'ficha_tecnica' => array('ficha_tecnica','ficha-tecnica'),
+    'municipio' => array('municipio'),
     'orden' => array('orden','order'),
   );
 
@@ -115,6 +116,14 @@ add_action('rest_api_init', function(){
       'get_callback' => function($object) use ($keys){
         $post_id = $object['id'];
         return rual_get_meta_first($post_id, $keys);
+      },
+      'update_callback' => function($value, $post) use ($keys){
+        // description y specs admiten saltos de línea — usar sanitize_textarea_field
+        $text_fields = array('description','descripcion','descripción','specs','detalles');
+        $sanitized = in_array($keys[0], $text_fields)
+          ? sanitize_textarea_field($value)
+          : sanitize_text_field($value);
+        update_post_meta($post->ID, $keys[0], $sanitized);
       },
       'schema' => null,
     ));
@@ -126,6 +135,10 @@ add_action('rest_api_init', function(){
       $post_id = $object['id'];
       $v = rual_get_meta_first($post_id, array('featured','destacada'));
       return (bool) rual_is_truthy($v);
+    },
+    'update_callback' => function($value, $post){
+      update_post_meta($post->ID, 'featured', $value ? '1' : '0');
+      update_post_meta($post->ID, 'destacada', $value ? '1' : '0');
     },
     'schema' => null,
   ));
@@ -147,10 +160,12 @@ add_action('rest_api_init', function(){
   // new: expose lat/lng (if present in postmeta)
   register_rest_field('propiedad', 'lat', array(
     'get_callback' => function($object){ return rual_get_meta_first($object['id'], array('lat','latitude')); },
+    'update_callback' => function($value, $post){ update_post_meta($post->ID, 'lat', sanitize_text_field($value)); },
     'schema' => null,
   ));
   register_rest_field('propiedad', 'lng', array(
     'get_callback' => function($object){ return rual_get_meta_first($object['id'], array('lng','longitude')); },
+    'update_callback' => function($value, $post){ update_post_meta($post->ID, 'lng', sanitize_text_field($value)); },
     'schema' => null,
   ));
   
@@ -160,7 +175,37 @@ add_action('rest_api_init', function(){
       $orden = rual_get_meta_first($object['id'], array('orden','order'));
       return $orden ? (int)$orden : 9999; // Si no tiene orden, va al final
     },
+    'update_callback' => function($value, $post){
+      update_post_meta($post->ID, 'orden', (int)$value);
+    },
     'schema' => null,
+  ));
+});
+
+// Endpoint para guardar meta sin conflicto con campos reservados de WP (ej: 'status')
+// Usado por el pipeline Python para escribir venta/renta después de crear el draft.
+add_action('rest_api_init', function(){
+  register_rest_route('rual/v1', '/propiedad/(?P<id>\d+)/meta', array(
+    'methods' => array('POST', 'PATCH'),
+    'permission_callback' => function(){ return current_user_can('edit_posts'); },
+    'callback' => function($request){
+      $id = (int)$request['id'];
+      if(!get_post($id)){
+        return new WP_Error('not_found', 'Post no encontrado', array('status'=>404));
+      }
+      $params = $request->get_json_params();
+      if(empty($params)){
+        return new WP_Error('no_data', 'No se recibieron parámetros', array('status'=>400));
+      }
+      $saved = array();
+      foreach($params as $key => $value){
+        $key = sanitize_key((string)$key);
+        if(!$key) continue;
+        update_post_meta($id, $key, sanitize_text_field((string)$value));
+        $saved[] = $key;
+      }
+      return new WP_REST_Response(array('success'=>true,'id'=>$id,'saved'=>$saved), 200);
+    },
   ));
 });
 
@@ -441,3 +486,89 @@ add_action('save_post_propiedad', function($post_id){
     }
   }
 }, 10, 1);
+
+// ──────────────────────────────────────────────────────────────────────────────
+// METABOX PRINCIPAL: Datos del Pipeline (precio, ubicación, descripción, etc.)
+// Permite ver y editar todos los campos del pipeline directamente en WP Admin.
+// ──────────────────────────────────────────────────────────────────────────────
+add_action('add_meta_boxes', function(){
+  add_meta_box(
+    'propiedad_pipeline',
+    '📋 Datos de la Propiedad (Pipeline)',
+    'propiedad_pipeline_metabox',
+    'propiedad',
+    'normal',
+    'high'
+  );
+});
+
+function propiedad_pipeline_metabox($post) {
+  wp_nonce_field('propiedad_pipeline_nonce', '_propiedad_pipeline_nonce');
+  $fields = array(
+    array('key'=>'status',               'label'=>'Estatus (venta / renta)',  'type'=>'text',     'placeholder'=>'venta'),
+    array('key'=>'price',                'label'=>'Precio ($MXN)',            'type'=>'text',     'placeholder'=>'ej. 4990000'),
+    array('key'=>'tipo',                 'label'=>'Tipo',                     'type'=>'text',     'placeholder'=>'casa, departamento, terreno…'),
+    array('key'=>'municipio',            'label'=>'Municipio',                'type'=>'text',     'placeholder'=>'ej. Zapopan'),
+    array('key'=>'location',             'label'=>'Ubicación completa',       'type'=>'text',     'placeholder'=>'ej. Av. Patria 123, Zapopan'),
+    array('key'=>'recamaras',            'label'=>'Recámaras',                'type'=>'text',     'placeholder'=>''),
+    array('key'=>'banos',                'label'=>'Baños',                    'type'=>'text',     'placeholder'=>'ej. 2.5'),
+    array('key'=>'estacionamientos',     'label'=>'Estacionamientos',         'type'=>'text',     'placeholder'=>''),
+    array('key'=>'metros_construccion',  'label'=>'M² construcción',          'type'=>'text',     'placeholder'=>''),
+    array('key'=>'metros_terreno',       'label'=>'M² terreno',               'type'=>'text',     'placeholder'=>''),
+    array('key'=>'description',          'label'=>'Descripción (textarea)',   'type'=>'textarea', 'placeholder'=>''),
+  );
+  ?>
+  <style>
+    .rual-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px 20px; margin-bottom:10px; }
+    .rual-grid .rual-full { grid-column: 1 / -1; }
+    .rual-grid p { margin:0; }
+    .rual-grid label { font-weight:600; display:block; margin-bottom:3px; font-size:.85em; color:#555; }
+    .rual-grid input[type=text], .rual-grid textarea { width:100%; box-sizing:border-box; }
+    .rual-notice { background:#fff3cd; border-left:4px solid #e8a020; padding:8px 12px; margin-bottom:12px; font-size:.85em; }
+  </style>
+  <div class="rual-notice">
+    Estos campos son guardados por el pipeline Python. Si están vacíos después de publicar, revisa los logs de Python o usa el panel <em>Custom Fields</em> para inspeccionar la base de datos.
+  </div>
+  <div class="rual-grid">
+  <?php foreach($fields as $f):
+    $v = get_post_meta($post->ID, $f['key'], true);
+    $cls = ($f['type'] === 'textarea') ? ' class="rual-full"' : '';
+  ?>
+    <p<?php echo $cls; ?>>
+      <label for="rual_<?php echo esc_attr($f['key']); ?>"><?php echo esc_html($f['label']); ?></label>
+      <?php if($f['type'] === 'textarea'): ?>
+        <textarea name="rual_<?php echo esc_attr($f['key']); ?>"
+                  id="rual_<?php echo esc_attr($f['key']); ?>"
+                  rows="5"
+                  placeholder="<?php echo esc_attr($f['placeholder']); ?>"><?php echo esc_textarea($v); ?></textarea>
+      <?php else: ?>
+        <input type="text"
+               name="rual_<?php echo esc_attr($f['key']); ?>"
+               id="rual_<?php echo esc_attr($f['key']); ?>"
+               value="<?php echo esc_attr($v); ?>"
+               placeholder="<?php echo esc_attr($f['placeholder']); ?>">
+      <?php endif; ?>
+    </p>
+  <?php endforeach; ?>
+  </div>
+  <?php
+}
+
+add_action('save_post_propiedad', function($post_id){
+  if(!isset($_POST['_propiedad_pipeline_nonce'])) return;
+  if(!wp_verify_nonce($_POST['_propiedad_pipeline_nonce'], 'propiedad_pipeline_nonce')) return;
+  if(defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
+  if(!current_user_can('edit_post', $post_id)) return;
+
+  $textarea_keys = array('description');
+  $all_keys = array('status','price','tipo','municipio','location','recamaras','banos',
+                    'estacionamientos','metros_construccion','metros_terreno','description');
+  foreach($all_keys as $key){
+    if(array_key_exists("rual_{$key}", $_POST)){
+      $val = in_array($key, $textarea_keys)
+        ? sanitize_textarea_field($_POST["rual_{$key}"])
+        : sanitize_text_field($_POST["rual_{$key}"]);
+      update_post_meta($post_id, $key, $val);
+    }
+  }
+}, 20, 1);

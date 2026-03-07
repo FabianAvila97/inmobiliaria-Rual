@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}RUAL Pipeline — Subir propiedades{% endblock %}
+
+{% block content %}
+<h1>🏠 RUAL Property Pipeline</h1>
+<p class="subtitle">Sube un archivo .xlsx con las propiedades a procesar</p>
+
+<div class="card" style="max-width:520px">
+  <h2 style="margin-bottom:20px">Subir archivo</h2>
+
+  <form action="/upload" method="post" enctype="multipart/form-data">
+    <div class="field-group">
+      <label>Archivo .xlsx</label>
+      <input type="file" name="file" accept=".xlsx" required
+        style="padding:10px 12px; cursor:pointer;">
+    </div>
+    <button type="submit" class="btn btn-primary" style="margin-top:8px; width:100%">
+      Cargar propiedades →
+    </button>
+  </form>
+</div>
+
+<div class="card" style="max-width:520px; margin-top:0">
+  <h2 style="margin-bottom:12px; color:#888; font-size:.95rem">Formato del archivo</h2>
+  <table style="width:100%; border-collapse:collapse; font-size:.85rem">
+    <thead>
+      <tr style="border-bottom:1px solid #2a2a2a; color:#888; text-align:left">
+        <th style="padding:6px 10px">A — tipo</th>
+        <th style="padding:6px 10px">B — url_facebook</th>
+        <th style="padding:6px 10px">C — ubicacion</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom:1px solid #1f1f1f">
+        <td style="padding:8px 10px; color:#e8a020">casa</td>
+        <td style="padding:8px 10px; color:#60aaee; font-size:.78rem">https://www.facebook.com/...</td>
+        <td style="padding:8px 10px">Puerta de Hierro, Zapopan</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 10px; color:#e8a020">terreno</td>
+        <td style="padding:8px 10px; color:#60aaee; font-size:.78rem">https://www.facebook.com/...</td>
+        <td style="padding:8px 10px">Tesistán, Zapopan</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="color:#555; font-size:.78rem; margin-top:12px">
+    La primera fila es encabezado y se ignora.
+    Los tipos válidos son: casa, departamento, terreno, bodega, local, rancho, terraza.
+  </p>
+</div>
+{% endblock %}

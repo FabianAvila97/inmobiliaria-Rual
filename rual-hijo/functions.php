@@ -66,6 +66,9 @@ if(!function_exists('rual_front_base')){
   }
 }
 
+// Forzar habilitación de Application Passwords (puede estar desactivado en HTTP o por plugins)
+add_filter( 'wp_is_application_passwords_available', '__return_true' );
+
 // Añadir cabeceras CORS seguras para la REST API (permitir solo orígenes autorizados)
 add_action('rest_api_init', function() {
   add_filter('rest_pre_serve_request', function($value) {
@@ -74,6 +77,8 @@ add_action('rest_api_init', function() {
       $allowed = array(
         'https://inmobiliariarual.com',
         'https://www.inmobiliariarual.com',
+        'http://localhost:8000',
+        'http://127.0.0.1:8000',
       );
       if ( in_array( $origin, $allowed, true ) ) {
         header( "Access-Control-Allow-Origin: {$origin}" );

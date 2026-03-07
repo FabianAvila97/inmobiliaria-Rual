@@ -1,0 +1,30 @@
+# Core
+fastapi==0.115.*
+uvicorn[standard]==0.34.*
+pydantic>=2.0,<3.0
+pydantic-settings>=2.0,<3.0
+python-dotenv>=1.0,<2.0
+python-multipart>=0.0.9
+
+# AI Providers
+anthropic>=0.42,<1.0
+openai>=1.50,<2.0
+
+# Scraping
+playwright>=1.49,<2.0
+
+# WordPress / HTTP
+httpx>=0.27,<1.0
+aiofiles>=24.0
+Pillow>=11.0,<12.0
+
+# Utilities
+python-slugify>=8.0,<9.0
+loguru>=0.7,<1.0
+
+# Database (local tracking)
+aiosqlite>=0.20,<1.0
+
+# Testing
+pytest>=8.0,<9.0
+pytest-asyncio>=0.24,<1.0

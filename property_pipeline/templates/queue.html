@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}RUAL Pipeline — Cola{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:24px; flex-wrap:wrap; gap:12px">
+  <div>
+    <h1>Cola de propiedades</h1>
+    <p class="subtitle" style="margin-bottom:0">{{ queue|length }} propiedad{{ 'es' if queue|length != 1 else '' }} cargada{{ 's' if queue|length != 1 else '' }}</p>
+  </div>
+  <a href="/" class="btn btn-secondary">+ Subir otro archivo</a>
+</div>
+
+{% if not queue %}
+  <div class="card" style="text-align:center; padding:48px; color:#555">
+    <div style="font-size:2.5rem; margin-bottom:12px">📂</div>
+    No hay propiedades en la cola.<br>
+    <a href="/" class="btn btn-primary" style="margin-top:20px">Subir archivo .xlsx</a>
+  </div>
+{% else %}
+  <div id="queue-list">
+  {% for item in queue %}
+    <div class="card" id="card-{{ item.id }}" style="display:flex; align-items:center; gap:16px; flex-wrap:wrap">
+
+      <!-- Info básica -->
+      <div style="flex:1; min-width:200px">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px">
+          <span class="badge badge-{{ item.state }}" id="badge-{{ item.id }}">
+            {{ item.state }}
+          </span>
+          <span style="color:#e8a020; font-size:.85rem; font-weight:600; text-transform:capitalize">
+            {{ item.tipo or '—' }}
+          </span>
+        </div>
+        <div style="font-size:.82rem; color:#888; margin-bottom:3px; word-break:break-all">
+          {{ item.url[:80] }}{% if item.url|length > 80 %}…{% endif %}
+        </div>
+        <div style="font-size:.85rem; color:#aaa">📍 {{ item.ubicacion or '—' }}</div>
+      </div>
+
+      <!-- Acciones -->
+      <div style="display:flex; gap:10px; align-items:center" id="actions-{{ item.id }}">
+        {% if item.state == 'pending' %}
+          <button class="btn btn-primary btn-sm"
+                  onclick="startScrape('{{ item.id }}')">
+            ▶ Procesar
+          </button>
+
+        {% elif item.state == 'scraping' %}
+          <span style="display:flex; align-items:center; gap:8px; color:#60aaee; font-size:.85rem">
+            <span class="spinner"></span> Scrapeando FB...
+          </span>
+
+        {% elif item.state == 'ready' %}
+          <a href="/review/{{ item.id }}" class="btn btn-success btn-sm">
+            ✏️ Revisar y publicar
+          </a>
+
+        {% elif item.state == 'published' %}
+          <span style="color:#aa80ff; font-size:.85rem">✅ Draft creado</span>
+          {% if item.wp_post_id %}
+            <a href="{{ wp_base }}/wp-admin/post.php?post={{ item.wp_post_id }}&action=edit"
+               target="_blank" class="btn btn-secondary btn-sm">
+              Abrir en WP →
+            </a>
+          {% endif %}
+
+        {% elif item.state == 'error' %}
+          <span style="color:#ee6060; font-size:.85rem">❌ Error</span>
+          <button class="btn btn-secondary btn-sm"
+                  onclick="startScrape('{{ item.id }}')">
+            Reintentar
+          </button>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+const WP_BASE = "{{ wp_base }}";
+
+async function startScrape(jobId) {
+  // Cambiar estado visual inmediatamente
+  document.getElementById(`badge-${jobId}`).textContent = 'scraping';
+  document.getElementById(`badge-${jobId}`).className = 'badge badge-scraping';
+  document.getElementById(`actions-${jobId}`).innerHTML =
+    `<span style="display:flex;align-items:center;gap:8px;color:#60aaee;font-size:.85rem">
+       <span class="spinner"></span> Scrapeando FB...
+     </span>`;
+
+  await fetch(`/scrape/${jobId}`, { method: 'POST' });
+  pollStatus(jobId);
+}
+
+function pollStatus(jobId) {
+  const interval = setInterval(async () => {
+    const r = await fetch(`/status/${jobId}`);
+    const data = await r.json();
+
+    if (data.status === 'done') {
+      clearInterval(interval);
+      document.getElementById(`badge-${jobId}`).textContent = 'ready';
+      document.getElementById(`badge-${jobId}`).className = 'badge badge-ready';
+      document.getElementById(`actions-${jobId}`).innerHTML =
+        `<a href="/review/${jobId}" class="btn btn-success btn-sm">✏️ Revisar y publicar</a>`;
+      showToast('✅ Scrape listo — ya puedes revisar');
+
+    } else if (data.status === 'running' && data.progress) {
+      // Actualizar mensaje de progreso
+      document.getElementById(`actions-${jobId}`).innerHTML =
+        `<span style="display:flex;align-items:center;gap:8px;color:#60aaee;font-size:.85rem">
+           <span class="spinner"></span> ${data.progress}
+         </span>`;
+
+    } else if (data.status === 'error') {
+      clearInterval(interval);
+      document.getElementById(`badge-${jobId}`).textContent = 'error';
+      document.getElementById(`badge-${jobId}`).className = 'badge badge-error';
+      document.getElementById(`actions-${jobId}`).innerHTML =
+        `<span style="color:#ee6060;font-size:.85rem">❌ ${data.error || 'Error'}</span>
+         <button class="btn btn-secondary btn-sm" onclick="startScrape('${jobId}')">Reintentar</button>`;
+      showToast('Error al scrapear: ' + (data.error || ''), true);
+    }
+  }, 3000);
+}
+
+// Si hay items en estado scraping al cargar la página, seguir polling
+{% for item in queue %}
+  {% if item.state == 'scraping' %}
+    pollStatus('{{ item.id }}');
+  {% endif %}
+{% endfor %}
+</script>
+{% endblock %}

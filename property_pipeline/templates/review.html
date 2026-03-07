@@ -1,0 +1,370 @@
+{% extends "base.html" %}
+{% block title %}Revisar — {{ fields.title or 'Propiedad' }}{% endblock %}
+
+{% block head %}
+<style>
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .photo-card {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: border-color .15s, transform .1s;
+    background: #111;
+  }
+  .photo-card:hover { transform: scale(1.02); }
+  .photo-card.selected { border-color: #e8a020; }
+  .photo-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+  }
+  .photo-num {
+    position: absolute;
+    top: 6px; left: 6px;
+    background: rgba(0,0,0,.72);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+  .photo-star {
+    position: absolute;
+    top: 6px; right: 6px;
+    font-size: 1.1rem;
+    display: none;
+  }
+  .photo-card.selected .photo-star { display: block; }
+
+  .section-title {
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    color: #e8a020;
+    margin: 28px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .publishing-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.75);
+    z-index: 100;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-size: 1rem;
+    color: #e8e8e8;
+  }
+  .publishing-overlay.show { display: flex; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="display:flex; align-items:center; gap:12px; margin-bottom:6px; flex-wrap:wrap">
+  <a href="/queue" style="color:#888; text-decoration:none; font-size:.85rem">← Cola</a>
+  <span style="color:#333">/</span>
+  <h1 style="font-size:1.2rem">Revisar propiedad</h1>
+</div>
+<p class="subtitle">Edita los campos detectados, elige la imagen portada y crea el draft en WordPress.</p>
+
+<form id="publish-form" onsubmit="submitPublish(event)">
+  <input type="hidden" name="featured_idx" id="featured_idx" value="-1">
+
+  <!-- ── CAMPOS ─────────────────────────────────────────── -->
+  <div class="section-title">Información</div>
+
+  <div class="card">
+    <div class="field-group">
+      <label>Título</label>
+      <input type="text" name="title" value="{{ fields.title or '' }}" required>
+    </div>
+
+    <div class="grid-3">
+      <div class="field-group">
+        <label>Tipo de inmueble</label>
+        <select name="tipo">
+          {% for t in tipos %}
+            <option value="{{ t }}" {% if fields.tipo == t %}selected{% endif %}>
+              {{ t.capitalize() }}
+            </option>
+          {% endfor %}
+          <option value="" {% if not fields.tipo %}selected{% endif %}>— desconocido</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Operación</label>
+        <select name="status_op">
+          <option value="venta"  {% if fields.status == 'venta'  %}selected{% endif %}>Venta</option>
+          <option value="renta"  {% if fields.status == 'renta'  %}selected{% endif %}>Renta</option>
+          <option value=""       {% if not fields.status          %}selected{% endif %}>— no detectado</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Precio ($)</label>
+        <input type="number" name="price" value="{{ fields.price or '' }}" placeholder="ej. 4990000">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field-group">
+        <label>Colonia</label>
+        <input type="text" name="colonia" value="{{ fields.colonia or '' }}" placeholder="ej. Puerta de Hierro">
+      </div>
+      <div class="field-group">
+        <label>Municipio</label>
+        <input type="text" name="municipio" value="{{ fields.municipio or '' }}" placeholder="ej. Zapopan">
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Ubicación completa (se guarda en WP)</label>
+      <input type="text" name="location" value="{{ fields.location or '' }}">
+    </div>
+  </div>
+
+  <!-- ── SPECS ──────────────────────────────────────────── -->
+  <div class="section-title">Características</div>
+  <div class="card">
+    <div class="grid-3">
+      <div class="field-group">
+        <label>Recámaras</label>
+        <input type="number" name="recamaras" value="{{ fields.recamaras or '' }}" placeholder="—">
+      </div>
+      <div class="field-group">
+        <label>Baños</label>
+        <input type="number" step="0.5" name="banos" value="{{ fields.banos or '' }}" placeholder="—">
+      </div>
+      <div class="field-group">
+        <label>Estacionamientos</label>
+        <input type="number" name="estacionamientos" value="{{ fields.estacionamientos or '' }}" placeholder="—">
+      </div>
+      <div class="field-group">
+        <label>M² construcción</label>
+        <input type="number" step="0.01" name="metros_construccion" value="{{ fields.metros_construccion or '' }}" placeholder="—">
+      </div>
+      <div class="field-group">
+        <label>M² terreno</label>
+        <input type="number" step="0.01" name="metros_terreno" value="{{ fields.metros_terreno or '' }}" placeholder="—">
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DESCRIPCIÓN ────────────────────────────────────── -->
+  <div class="section-title">Descripción (reescrita por Gemini — se publica en WP)</div>
+  <div class="card">
+    <textarea name="description" rows="8" style="font-size:.85rem; line-height:1.6; resize:vertical">{{ fields.description or '' }}</textarea>
+  </div>
+
+  <!-- ── TEXTO ORIGINAL DE FB ─────────────────────────── -->
+  <details style="margin-top:8px">
+    <summary style="cursor:pointer; color:#888; font-size:.8rem; padding:6px 0; user-select:none">
+      📋 Ver texto original de Facebook (antes de Gemini)
+    </summary>
+    <div class="card" style="margin-top:8px">
+      <pre style="white-space:pre-wrap; font-size:.78rem; color:#aaa; line-height:1.5; font-family:monospace; max-height:280px; overflow-y:auto; margin:0">{{ raw_text | e }}</pre>
+    </div>
+  </details>
+
+  <!-- ── PROMPT DE GEMINI ──────────────────────────────── -->
+  <details style="margin-top:4px; margin-bottom:8px">
+    <summary style="cursor:pointer; color:#888; font-size:.8rem; padding:6px 0; user-select:none">
+      🤖 Ver prompt enviado a Gemini
+    </summary>
+    <div class="card" style="margin-top:8px; border-color:#2a3a2a">
+      <p style="font-size:.75rem; color:#666; margin:0 0 10px">
+        Este es el prompt que se envía a <strong>Gemini 2.5 Flash</strong> para cada propiedad.
+        El modelo devuelve un JSON con todos los campos + la descripción redactada.
+      </p>
+      <pre style="white-space:pre-wrap; font-size:.75rem; color:#8db88d; line-height:1.5; font-family:monospace; max-height:320px; overflow-y:auto; margin:0; background:#0d1a0d; padding:12px; border-radius:6px">Eres un asistente experto en bienes raíces en México (Jalisco).
+A partir del texto de una publicación de Facebook sobre una propiedad, realiza DOS tareas:
+
+TAREA 1 – Extrae los campos estructurados.
+TAREA 2 – Redacta una descripción profesional y atractiva en español (3-5 oraciones).
+          Resalta las características con lenguaje elegante.
+          NO incluyas precio, teléfonos ni llamadas a la acción.
+
+Devuelve ÚNICAMENTE un JSON válido con estas claves exactas:
+{
+  "tipo": "casa" | "departamento" | "terreno" | "bodega" | "local" | "rancho" | "terraza" | null,
+  "status": "venta" | "renta" | null,
+  "price": número entero en pesos MXN (sin $, sin comas) | null,
+  "recamaras": número entero | null,
+  "banos": número decimal — ej. 2.5 para "2 baños y medio" — | null,
+  "estacionamientos": número entero | null,
+  "metros_construccion": número decimal | null,
+  "metros_terreno": número decimal | null,
+  "municipio": municipio de Jalisco (Zapopan, Guadalajara…) | null,
+  "colonia": nombre de colonia o fraccionamiento | null,
+  "description": "descripción profesional redactada (3-5 oraciones, sin precio ni contacto)"
+}
+
+[Ubicación hint] + [Texto del post de Facebook]</pre>
+    </div>
+  </details>
+
+  <!-- ── IMÁGENES ───────────────────────────────────────── -->
+  <div class="section-title">
+    Imágenes — {{ image_urls|length }} foto{{ 's' if image_urls|length != 1 else '' }}
+    <span style="color:#888; text-transform:none; font-weight:400; letter-spacing:0; font-size:.8rem; margin-left:8px">
+      Haz clic en la imagen que será la portada
+    </span>
+  </div>
+
+  {% if image_urls %}
+    <div id="selected-label" style="color:#e8a020; font-size:.85rem; margin-bottom:10px; min-height:20px">
+      Ninguna portada seleccionada
+    </div>
+    <div class="photo-grid">
+      {% for url in image_urls %}
+        <div class="photo-card" id="photo-{{ loop.index0 }}"
+             onclick="selectPhoto({{ loop.index0 }})">
+          <img src="{{ url }}" loading="lazy" alt="Foto {{ loop.index }}">
+          <span class="photo-num">{{ loop.index }}</span>
+          <span class="photo-star">⭐</span>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="card" style="color:#555; text-align:center; padding:32px">
+      No se encontraron imágenes en este post.
+    </div>
+  {% endif %}
+
+  <!-- ── BOTONES ────────────────────────────────────────── -->
+  <div style="display:flex; gap:12px; margin-top:32px; flex-wrap:wrap">
+    <button type="submit" class="btn btn-primary">
+      📤 Crear Draft en WordPress
+    </button>
+    <a href="/queue" class="btn btn-secondary">Cancelar</a>
+  </div>
+</form>
+
+<!-- Overlay de carga durante publicación -->
+<div class="publishing-overlay" id="overlay">
+  <div class="spinner" style="width:36px; height:36px; border-width:3px"></div>
+  <div id="overlay-msg" style="font-size:1rem; text-align:center; max-width:340px">Iniciando...</div>
+  <div style="width:300px; background:#222; border-radius:6px; height:7px; margin-top:6px; overflow:hidden">
+    <div id="overlay-bar" style="height:100%; border-radius:6px; background:#e8a020; width:0%; transition:width 0.4s ease"></div>
+  </div>
+  <div id="overlay-pct" style="font-size:.78rem; color:#888; margin-top:4px">0%</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const JOB_ID = "{{ job_id }}";
+
+function selectPhoto(idx) {
+  document.querySelectorAll('.photo-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById(`photo-${idx}`).classList.add('selected');
+  document.getElementById('featured_idx').value = idx;
+  document.getElementById('selected-label').textContent =
+    `⭐ Portada: foto ${idx + 1}`;
+}
+
+function setOverlayProgress(msg, pct) {
+  const msgEl = document.getElementById('overlay-msg');
+  const barEl = document.getElementById('overlay-bar');
+  const pctEl = document.getElementById('overlay-pct');
+  if (msgEl) msgEl.textContent = msg;
+  if (barEl) barEl.style.width = Math.min(pct, 100) + '%';
+  if (pctEl) pctEl.textContent = Math.min(pct, 100) + '%';
+}
+
+async function pollPublishProgress(taskId) {
+  while (true) {
+    await new Promise(r => setTimeout(r, 900));
+    try {
+      const r = await fetch(`/publish_progress/${taskId}`);
+      const data = await r.json();
+      setOverlayProgress(data.progress || '...', data.pct || 0);
+      if (data.status === 'done' || data.status === 'error') {
+        return data;
+      }
+    } catch (_) { /* red hiccup, seguir */ }
+  }
+}
+
+async function submitPublish(e) {
+  e.preventDefault();
+  const overlay = document.getElementById('overlay');
+  overlay.classList.add('show');
+  setOverlayProgress('Iniciando...', 0);
+
+  const form = document.getElementById('publish-form');
+  const data = new FormData(form);
+
+  try {
+    const r = await fetch(`/publish/${JOB_ID}`, { method: 'POST', body: data });
+    const json = await r.json();
+
+    if (!json.task_id) {
+      overlay.classList.remove('show');
+      showToast('Error: ' + (json.detail || 'No se obtuvo task_id'), true);
+      return;
+    }
+
+    const result = await pollPublishProgress(json.task_id);
+    overlay.classList.remove('show');
+
+    if (result.status === 'done') {
+      showToast('✅ Draft creado correctamente');
+      setTimeout(() => {
+        window.open(result.edit_link, '_blank');
+        window.location.href = '/queue';
+      }, 1200);
+    } else {
+      showToast('Error: ' + (result.error || 'Error desconocido'), true);
+    }
+  } catch (err) {
+    overlay.classList.remove('show');
+    showToast('Error de red: ' + err.message, true);
+  }
+}
+
+// Actualizar título en tiempo real cuando cambian tipo, operación, colonia o municipio
+function rebuildTitle() {
+  const tipo     = document.querySelector('[name="tipo"]').value || '';
+  const op       = document.querySelector('[name="status_op"]').value || '';
+  const colonia  = document.querySelector('[name="colonia"]').value.trim();
+  const municipio = document.querySelector('[name="municipio"]').value.trim();
+
+  const tipoCap  = tipo  ? tipo.charAt(0).toUpperCase()  + tipo.slice(1)  : 'Propiedad';
+  const opCap    = op    ? op.charAt(0).toUpperCase()    + op.slice(1)    : '';
+
+  let lugar = '';
+  if (colonia && municipio && colonia.toLowerCase() !== municipio.toLowerCase()) {
+    lugar = `${colonia}, ${municipio}`;
+  } else if (municipio) {
+    lugar = municipio;
+  } else if (colonia) {
+    lugar = colonia;
+  }
+
+  let title = tipoCap;
+  if (opCap && lugar) title = `${tipoCap} en ${opCap} en ${lugar}`;
+  else if (opCap)     title = `${tipoCap} en ${opCap}`;
+  else if (lugar)     title = `${tipoCap} en ${lugar}`;
+
+  document.querySelector('[name="title"]').value = title;
+}
+
+['tipo','status_op','colonia','municipio'].forEach(name => {
+  document.querySelector(`[name="${name}"]`)
+    ?.addEventListener('input', rebuildTitle);
+  document.querySelector(`[name="${name}"]`)
+    ?.addEventListener('change', rebuildTitle);
+});
+</script>
+{% endblock %}
